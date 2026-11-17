@@ -8,6 +8,7 @@ sets are reported in a separate section (supplementary figures only).
 
 import numpy as np
 import pandas as pd
+from scipy.stats import wilcoxon
 
 import hxcommon  # noqa: F401  (sets sys.path, CH2_VARIANT)
 from hxcommon import (CONDS, CONSERVATIVE, HUB_CUTOFF, OUT, PAIR_CLASSES, PCT,
@@ -176,7 +177,7 @@ def main():
           "Medians over fitted sets; FDR = BH < 0.05 within each variant (regulators + "
           "targets family, as Fig. 4; τ* one-sided). Control median log2 enrichment is "
           "not summarised here (different traits fitted per variant, noisy estimates; "
-          "values in `data/h2b_summary.csv` and fig_h2 B).", "",
+          "values in `data/h2b_summary.csv`).", "",
           "**[pooled] (36 IMD / 18 control trait x condition sets)**", "",
           md(heritability_rows(summ, "Regulators")), ""]
     for c in CONDS:
@@ -190,10 +191,45 @@ def main():
         median_ci_width_enrichment=("ci_width_enrichment", "median"),
         median_ci_width_log2_enrichment=("ci_width_log2_enrichment", "median")).reset_index()
     pt["pct_excluded"] = pt.pct_excluded.astype(str) + " %"
-    L += ["Precision of IMD regulator sets (fig_h2 D) [pooled over conditions]: median "
+    L += ["Precision of IMD regulator sets (data/h2d_precision.csv) [pooled over conditions]: median "
           "% of SNPs in the annotation, enrichment SE, and 95 % CI width of enrichment "
           "(2 x 1.96 x SE) and of log2 enrichment (delta method):", "",
           md(pt.rename(columns={"pct_excluded": "excluded"}), "{:.3f}"), ""]
+
+    # fig_h2 C: per-trait mean tau* over conditions, 0 % vs each threshold
+    pair = read("h2c_paired.csv")
+    est = read("h2a_estimates.csv")
+    prows = []
+    for grp, n_all in [("IMD", 12), ("control", 6)]:
+        for v in VKEYS[1:]:
+            x = pair[(pair.group == grp) & (pair.variant == v)]
+            dec = int((x.mean_tau_star < x.mean_tau_star_deg0).sum())
+            pw = (wilcoxon(x.mean_tau_star_deg0, x.mean_tau_star, alternative="greater").pvalue
+                  if len(x) > 0 else np.nan)
+            prows.append({"group": grp, "0 % →": pct(v),
+                          "traits compared": f"{len(x)}/{n_all}",
+                          "decreased": f"{dec}/{len(x)}",
+                          "median mean τ* 0 %": x.mean_tau_star_deg0.median(),
+                          "median mean τ* after": x.mean_tau_star.median(),
+                          "Wilcoxon p (one-sided, decrease)": f"{pw:.2g}"})
+    excl = pair[(pair.group == "control")].groupby("pct_excluded").study.apply(set)
+    ctrl_all = set(est[(est.group == "non-IMD")].study)
+    se = (est[(est.annot == "regulators_H4") & (est.group == "IMD") & (est.status == "fitted")]
+          .groupby("pct_excluded").agg(n_sets=("tau_star_se", "size"),
+                                       median_se_tau_star=("tau_star_se", "median"))
+          .reset_index())
+    se["pct_excluded"] = se.pct_excluded.astype(str) + " %"
+    L += ["**Per-trait regulator-set τ*, mean over conditions (fig_h2 C)** [per trait; "
+          "mean over the conditions in which the set was fitted both at 0 % and at the "
+          "threshold]. Decreased = mean τ* lower than at 0 %; Wilcoxon signed-rank, "
+          "one-sided (0 % > threshold), exact for these n.", "",
+          md(pd.DataFrame(prows)), "",
+          "Controls not compared (no fitted regulator set at 0 % and the threshold in any "
+          "condition): " + "; ".join(
+              f"{q} %: " + ", ".join(sorted(est.set_index('study').loc[sorted(ctrl_all - st_), 'disease'].unique()))
+              for q, st_ in excl.items()) + ".", "",
+          "Median SE(τ*) of IMD regulator sets [pooled over conditions, fitted sets]:", "",
+          md(se.rename(columns={"pct_excluded": "excluded"}), "{:.4f}"), ""]
 
     test = (f"Test: z = Δ / sqrt(se₁² + se₂²), two-sided, BH within each variant over all "
             f"regulator + target sets, all conditions ({CONSERVATIVE}). Regulator Δτ* also "
@@ -285,6 +321,8 @@ def main():
           ""]
     (OUT / "numbers_for_text.md").write_text("\n".join(L))
     print(f"Wrote {OUT / 'numbers_for_text.md'}")
+    i = next(k for k, l in enumerate(L) if l.startswith("**Per-trait regulator-set τ*"))
+    print("\n".join(L[i:i + 9]))
 
 
 if __name__ == "__main__":
