@@ -1,0 +1,7 @@
+check,pass,detail
+pseudo regulators_H4 files == re-expansion at 0 %,True,10800 files; mismatches []
+0 % recovery == Fig. 5C (pcommon.recovery) AITD Rest,True,"200 draws; median here 0.5340, Fig. 5C 0.5340; max |diff| 0.00e+00"
+0 % recovery == Fig. 5C (pcommon.recovery) ASTCO Rest,True,"200 draws; median here 0.4317, Fig. 5C 0.4317; max |diff| 0.00e+00"
+0 % recovery == Fig. 5C (pcommon.recovery) AITD Stim8hr,True,"200 draws; median here 0.5772, Fig. 5C 0.5772; max |diff| 0.00e+00"
+0 % recovery == Fig. 5C (pcommon.recovery) AITD Stim48hr,True,"200 draws; median here 0.5215, Fig. 5C 0.5215; max |diff| 0.00e+00"
+0 % recovery == Fig. 5C (pcommon.recovery) ASTCO Stim48hr,True,"200 draws; median here 0.5046, Fig. 5C 0.5046; max |diff| 0.00e+00"

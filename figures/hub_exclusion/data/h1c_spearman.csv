@@ -1,0 +1,37 @@
+set_type,condition,variant,pct_excluded,n_pairs,spearman_rho
+Regulators,Rest,deg0,0,153,1.0
+Regulators,Rest,hub0.99,1,153,0.9799967834023561
+Regulators,Rest,hub0.95,5,153,0.8618584232023349
+Regulators,Rest,hub0.90,10,136,0.7286725180352381
+Regulators,Stim8hr,deg0,0,153,1.0
+Regulators,Stim8hr,hub0.99,1,153,0.9708395319850427
+Regulators,Stim8hr,hub0.95,5,136,0.8616382806163827
+Regulators,Stim8hr,hub0.90,10,136,0.7663899623109585
+Regulators,Stim48hr,deg0,0,153,1.0
+Regulators,Stim48hr,hub0.99,1,153,0.9873145430420971
+Regulators,Stim48hr,hub0.95,5,136,0.8637953716315431
+Regulators,Stim48hr,hub0.90,10,136,0.723153329876985
+"Targets, all sets",Rest,deg0,0,136,1.0
+"Targets, all sets",Rest,hub0.99,1,136,0.7909649532933216
+"Targets, all sets",Rest,hub0.95,5,136,0.4491125039335222
+"Targets, all sets",Rest,hub0.90,10,136,0.2717966949027569
+"Targets, all sets",Stim8hr,deg0,0,120,0.9999999999999998
+"Targets, all sets",Stim8hr,hub0.99,1,120,0.7351402031470662
+"Targets, all sets",Stim8hr,hub0.95,5,120,0.29637204943633033
+"Targets, all sets",Stim8hr,hub0.90,10,120,0.17087789997206654
+"Targets, all sets",Stim48hr,deg0,0,153,1.0
+"Targets, all sets",Stim48hr,hub0.99,1,153,0.9996045920931823
+"Targets, all sets",Stim48hr,hub0.95,5,153,0.5283749144886201
+"Targets, all sets",Stim48hr,hub0.90,10,153,0.4050814378156595
+"Targets, anchors unchanged",Rest,deg0,0,21,1.0
+"Targets, anchors unchanged",Rest,hub0.99,1,21,1.0
+"Targets, anchors unchanged",Rest,hub0.95,5,21,1.0
+"Targets, anchors unchanged",Rest,hub0.90,10,21,0.9973992197659296
+"Targets, anchors unchanged",Stim8hr,deg0,0,3,1.0
+"Targets, anchors unchanged",Stim8hr,hub0.99,1,3,1.0
+"Targets, anchors unchanged",Stim8hr,hub0.95,5,3,1.0
+"Targets, anchors unchanged",Stim8hr,hub0.90,10,3,1.0
+"Targets, anchors unchanged",Stim48hr,deg0,0,10,0.9999999999999999
+"Targets, anchors unchanged",Stim48hr,hub0.99,1,10,0.9999999999999999
+"Targets, anchors unchanged",Stim48hr,hub0.95,5,10,0.9999999999999999
+"Targets, anchors unchanged",Stim48hr,hub0.90,10,10,0.9999999999999999

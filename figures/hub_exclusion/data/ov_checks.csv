@@ -1,0 +1,14 @@
+check,condition,pass,detail
+A: q=0.99 == hubannot hubs.csv,Rest,True,"hubannot 69, file 69; only hubannot []; only file []"
+A: q=0.99 == hubannot hubs.csv,Stim8hr,True,"hubannot 72, file 72; only hubannot []; only file []"
+A: q=0.99 == hubannot hubs.csv,Stim48hr,True,"hubannot 71, file 71; only hubannot []; only file []"
+A: q=0.95 == hubannot hubs.csv,Rest,True,"hubannot 342, file 342; only hubannot []; only file []"
+A: q=0.95 == hubannot hubs.csv,Stim8hr,True,"hubannot 356, file 356; only hubannot []; only file []"
+A: q=0.95 == hubannot hubs.csv,Stim48hr,True,"hubannot 358, file 358; only hubannot []; only file []"
+B: q=0.90 vs hub0.90 DE_results,Rest,True,"removed by pipeline 684, list 684; removed but not listed []; extras with edges []; extras without edges 0"
+B: q=0.90 vs hub0.90 DE_results,Stim8hr,True,"removed by pipeline 710, list 710; removed but not listed []; extras with edges []; extras without edges 0"
+B: q=0.90 vs hub0.90 DE_results,Stim48hr,True,"removed by pipeline 714, list 714; removed but not listed []; extras with edges []; extras without edges 0"
+C: nested 0.99 ⊂ 0.95 ⊂ 0.90,Rest,True,0.99 not in 0.95: []; 0.95 not in 0.90: []
+C: nested 0.99 ⊂ 0.95 ⊂ 0.90,Stim8hr,True,0.99 not in 0.95: []; 0.95 not in 0.90: []
+C: nested 0.99 ⊂ 0.95 ⊂ 0.90,Stim48hr,True,0.99 not in 0.95: []; 0.95 not in 0.90: []
+D: 0 % regulator sets == deg0 gene_sets,all,True,54 sets; mismatches []

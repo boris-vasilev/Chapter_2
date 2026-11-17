@@ -1,0 +1,433 @@
+variant,pct_excluded,study,disease,group,condition,annot,n_genes,universe,pct_of_universe,n_perturbed_anchors,n_lost_anchors,lost_anchor,unchanged_10
+deg0,0,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Rest,regulators_H4,485,4458,10.879318079856438,17,0,False,True
+deg0,0,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Rest,targets_H4,194,9719,1.9960901327297047,17,0,False,False
+deg0,0,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Rest,regulators_H4,316,4458,7.08838043965904,6,0,False,True
+deg0,0,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Rest,targets_H4,111,9719,1.1420928079020476,6,0,False,False
+deg0,0,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Rest,regulators_H4,249,4458,5.585464333781965,10,0,False,True
+deg0,0,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Rest,targets_H4,448,9719,4.609527729190246,10,0,False,False
+deg0,0,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Rest,regulators_H4,169,4458,3.7909376401973978,0,0,False,True
+deg0,0,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Rest,targets_H4,0,9719,0.0,0,0,False,True
+deg0,0,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Rest,regulators_H4,208,4458,4.665769403319874,3,0,False,True
+deg0,0,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Rest,targets_H4,428,9719,4.403745241279967,3,0,False,False
+deg0,0,CD_DeLange_28067908_1,Crohn's disease,IMD,Rest,regulators_H4,211,4458,4.733064154329296,8,0,False,True
+deg0,0,CD_DeLange_28067908_1,Crohn's disease,IMD,Rest,targets_H4,572,9719,5.885379154233974,8,0,False,False
+deg0,0,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Rest,regulators_H4,206,4458,4.62090623598026,8,0,False,True
+deg0,0,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Rest,targets_H4,96,9719,0.9877559419693384,8,0,False,False
+deg0,0,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Rest,regulators_H4,120,4458,2.6917900403768504,1,0,False,True
+deg0,0,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Rest,targets_H4,4,9719,0.041156497582055765,1,0,False,True
+deg0,0,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Rest,regulators_H4,160,4458,3.5890533871691344,2,0,False,True
+deg0,0,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Rest,targets_H4,166,9719,1.7079946496553142,2,0,False,False
+deg0,0,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Rest,regulators_H4,292,4458,6.5500224315836695,5,0,False,True
+deg0,0,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Rest,targets_H4,238,9719,2.448811606132318,5,0,False,False
+deg0,0,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Rest,regulators_H4,27,4458,0.6056527590847914,2,0,False,True
+deg0,0,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Rest,targets_H4,506,9719,5.206296944130054,2,0,False,False
+deg0,0,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Rest,regulators_H4,328,4458,7.357559443696725,6,0,False,True
+deg0,0,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Rest,targets_H4,82,9719,0.8437082004321432,6,0,False,True
+deg0,0,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Rest,regulators_H4,3,4458,0.06729475100942127,1,0,False,True
+deg0,0,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Rest,targets_H4,4,9719,0.041156497582055765,1,0,False,True
+deg0,0,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Rest,regulators_H4,29,4458,0.6505159264244056,1,0,False,True
+deg0,0,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Rest,targets_H4,6,9719,0.06173474637308365,1,0,False,True
+deg0,0,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Rest,regulators_H4,70,4458,1.570210856886496,8,0,False,True
+deg0,0,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Rest,targets_H4,116,9719,1.1935384298796172,8,0,False,True
+deg0,0,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Rest,regulators_H4,116,4458,2.6020637056976224,1,0,False,True
+deg0,0,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Rest,targets_H4,2,9719,0.020578248791027882,1,0,False,True
+deg0,0,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Rest,regulators_H4,92,4458,2.063705697622252,6,0,False,True
+deg0,0,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Rest,targets_H4,38,9719,0.3909867270295298,6,0,False,False
+deg0,0,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Rest,regulators_H4,152,4458,3.4096007178106773,6,0,False,True
+deg0,0,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Rest,targets_H4,38,9719,0.3909867270295298,6,0,False,True
+deg0,0,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim8hr,regulators_H4,589,4645,12.680301399354144,19,0,False,True
+deg0,0,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim8hr,targets_H4,2125,9871,21.527707425792727,19,0,False,False
+deg0,0,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim8hr,regulators_H4,463,4645,9.967707212055974,8,0,False,True
+deg0,0,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim8hr,targets_H4,1846,9871,18.701246074359233,8,0,False,False
+deg0,0,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim8hr,regulators_H4,429,4645,9.23573735199139,9,0,False,True
+deg0,0,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim8hr,targets_H4,2131,9871,21.588491540877317,9,0,False,False
+deg0,0,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim8hr,regulators_H4,243,4645,5.231431646932185,0,0,False,True
+deg0,0,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim8hr,targets_H4,0,9871,0.0,0,0,False,True
+deg0,0,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim8hr,regulators_H4,394,4645,8.482238966630785,3,0,False,True
+deg0,0,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim8hr,targets_H4,388,9871,3.930706108803566,3,0,False,False
+deg0,0,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim8hr,regulators_H4,375,4645,8.073196986006458,11,0,False,True
+deg0,0,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim8hr,targets_H4,1086,9871,11.001924830311012,11,0,False,False
+deg0,0,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim8hr,regulators_H4,353,4645,7.59956942949408,9,0,False,True
+deg0,0,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim8hr,targets_H4,230,9871,2.3300577449093303,9,0,False,False
+deg0,0,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim8hr,regulators_H4,195,4645,4.198062432723359,3,0,False,True
+deg0,0,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim8hr,targets_H4,5,9871,0.050653429237159354,3,0,False,True
+deg0,0,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim8hr,regulators_H4,225,4645,4.843918191603875,2,0,False,True
+deg0,0,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim8hr,targets_H4,265,9871,2.684631749569446,2,0,False,False
+deg0,0,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim8hr,regulators_H4,403,4645,8.67599569429494,7,0,False,True
+deg0,0,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim8hr,targets_H4,412,9871,4.1738425691419305,7,0,False,False
+deg0,0,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim8hr,regulators_H4,97,4645,2.0882669537136707,3,0,False,True
+deg0,0,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim8hr,targets_H4,731,9871,7.405531354472698,3,0,False,False
+deg0,0,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim8hr,regulators_H4,437,4645,9.407965554359526,6,0,False,True
+deg0,0,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim8hr,targets_H4,229,9871,2.3199270590618983,6,0,False,False
+deg0,0,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim8hr,regulators_H4,5,4645,0.10764262648008611,0,0,False,True
+deg0,0,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim8hr,targets_H4,0,9871,0.0,0,0,False,True
+deg0,0,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim8hr,regulators_H4,35,4645,0.7534983853606028,1,0,False,True
+deg0,0,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim8hr,targets_H4,5,9871,0.050653429237159354,1,0,False,True
+deg0,0,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim8hr,regulators_H4,154,4645,3.3153928955866525,5,0,False,True
+deg0,0,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim8hr,targets_H4,158,9871,1.6006483638942357,5,0,False,False
+deg0,0,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim8hr,regulators_H4,124,4645,2.669537136706136,1,0,False,True
+deg0,0,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim8hr,targets_H4,1,9871,0.010130685847431872,1,0,False,True
+deg0,0,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim8hr,regulators_H4,119,4645,2.5618945102260495,7,0,False,True
+deg0,0,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim8hr,targets_H4,64,9871,0.6483638942356398,7,0,False,False
+deg0,0,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim8hr,regulators_H4,180,4645,3.8751345532831003,5,0,False,True
+deg0,0,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim8hr,targets_H4,56,9871,0.5673184074561848,5,0,False,False
+deg0,0,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim48hr,regulators_H4,489,4598,10.635058721183123,15,0,False,True
+deg0,0,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim48hr,targets_H4,436,9794,4.451705125587094,15,0,False,False
+deg0,0,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim48hr,regulators_H4,316,4598,6.872553284036537,9,0,False,True
+deg0,0,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim48hr,targets_H4,310,9794,3.1652031856238514,9,0,False,False
+deg0,0,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim48hr,regulators_H4,324,4598,7.04654197477164,10,0,False,True
+deg0,0,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim48hr,targets_H4,609,9794,6.21809270982234,10,0,False,False
+deg0,0,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim48hr,regulators_H4,222,4598,4.828186167899086,1,0,False,True
+deg0,0,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim48hr,targets_H4,2,9794,0.020420665713702265,1,0,False,True
+deg0,0,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim48hr,regulators_H4,217,4598,4.7194432361896475,5,0,False,True
+deg0,0,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim48hr,targets_H4,146,9794,1.4907085971002654,5,0,False,False
+deg0,0,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim48hr,regulators_H4,248,4598,5.393649412788169,8,0,False,True
+deg0,0,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim48hr,targets_H4,544,9794,5.554421074127016,8,0,False,False
+deg0,0,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim48hr,regulators_H4,240,4598,5.219660722053066,8,0,False,True
+deg0,0,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim48hr,targets_H4,231,9794,2.358586889932612,8,0,False,False
+deg0,0,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim48hr,regulators_H4,191,4598,4.153979991300566,1,0,False,True
+deg0,0,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim48hr,targets_H4,1,9794,0.010210332856851132,1,0,False,True
+deg0,0,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim48hr,regulators_H4,133,4598,2.8925619834710745,2,0,False,True
+deg0,0,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim48hr,targets_H4,91,9794,0.9291402899734531,2,0,False,False
+deg0,0,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim48hr,regulators_H4,310,4598,6.742061765985211,6,0,False,True
+deg0,0,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim48hr,targets_H4,100,9794,1.0210332856851134,6,0,False,False
+deg0,0,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim48hr,regulators_H4,76,4598,1.6528925619834711,3,0,False,True
+deg0,0,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim48hr,targets_H4,333,9794,3.4000408413314274,3,0,False,False
+deg0,0,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim48hr,regulators_H4,371,4598,8.068725532840366,6,0,False,True
+deg0,0,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim48hr,targets_H4,219,9794,2.2360628956503983,6,0,False,False
+deg0,0,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim48hr,regulators_H4,2,4598,0.04349717268377556,1,0,False,True
+deg0,0,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim48hr,targets_H4,6,9794,0.0612619971411068,1,0,False,True
+deg0,0,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim48hr,regulators_H4,17,4598,0.3697259678120922,1,0,False,True
+deg0,0,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim48hr,targets_H4,1,9794,0.010210332856851132,1,0,False,True
+deg0,0,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim48hr,regulators_H4,125,4598,2.718573292735972,8,0,False,True
+deg0,0,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim48hr,targets_H4,74,9794,0.7555646314069838,8,0,False,False
+deg0,0,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim48hr,regulators_H4,58,4598,1.261418007829491,1,0,False,True
+deg0,0,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim48hr,targets_H4,1,9794,0.010210332856851132,1,0,False,True
+deg0,0,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim48hr,regulators_H4,104,4598,2.2618529795563287,7,0,False,True
+deg0,0,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim48hr,targets_H4,153,9794,1.5621809270982234,7,0,False,False
+deg0,0,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim48hr,regulators_H4,142,4598,3.0882992605480646,8,0,False,True
+deg0,0,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim48hr,targets_H4,93,9794,0.9495609556871554,8,0,False,False
+hub0.99,1,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Rest,regulators_H4,419,4389,9.546593757120073,17,0,False,True
+hub0.99,1,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Rest,targets_H4,194,9385,2.0671283963771976,17,0,False,False
+hub0.99,1,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Rest,regulators_H4,261,4389,5.946684894053315,6,0,False,True
+hub0.99,1,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Rest,targets_H4,111,9385,1.1827384123601492,6,0,False,False
+hub0.99,1,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Rest,regulators_H4,197,4389,4.488493962178173,10,0,False,True
+hub0.99,1,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Rest,targets_H4,448,9385,4.773574853489611,10,0,False,False
+hub0.99,1,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Rest,regulators_H4,128,4389,2.916381863750285,0,0,False,True
+hub0.99,1,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Rest,targets_H4,0,9385,0.0,0,0,False,True
+hub0.99,1,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Rest,regulators_H4,159,4389,3.622693096377307,3,0,False,True
+hub0.99,1,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Rest,targets_H4,428,9385,4.560468833244539,3,0,False,False
+hub0.99,1,CD_DeLange_28067908_1,Crohn's disease,IMD,Rest,regulators_H4,161,4389,3.668261562998405,7,1,False,True
+hub0.99,1,CD_DeLange_28067908_1,Crohn's disease,IMD,Rest,targets_H4,95,9385,1.0122535961640917,7,1,True,False
+hub0.99,1,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Rest,regulators_H4,154,4389,3.508771929824561,8,0,False,True
+hub0.99,1,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Rest,targets_H4,96,9385,1.0229088971763451,8,0,False,False
+hub0.99,1,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Rest,regulators_H4,92,4389,2.096149464570517,1,0,False,True
+hub0.99,1,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Rest,targets_H4,4,9385,0.042621204049014386,1,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Rest,regulators_H4,124,4389,2.8252449305080884,2,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Rest,targets_H4,166,9385,1.768779968034097,2,0,False,False
+hub0.99,1,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Rest,regulators_H4,246,4389,5.604921394395078,5,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Rest,targets_H4,238,9385,2.535961640916356,5,0,False,False
+hub0.99,1,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Rest,regulators_H4,20,4389,0.455684666210982,1,1,False,True
+hub0.99,1,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Rest,targets_H4,24,9385,0.2557272242940863,1,1,True,False
+hub0.99,1,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Rest,regulators_H4,278,4389,6.33401686033265,6,0,False,True
+hub0.99,1,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Rest,targets_H4,82,9385,0.8737346830047948,6,0,False,True
+hub0.99,1,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Rest,regulators_H4,3,4389,0.0683526999316473,1,0,False,True
+hub0.99,1,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Rest,targets_H4,4,9385,0.042621204049014386,1,0,False,True
+hub0.99,1,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Rest,regulators_H4,21,4389,0.4784688995215311,1,0,False,True
+hub0.99,1,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Rest,targets_H4,6,9385,0.06393180607352157,1,0,False,True
+hub0.99,1,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Rest,regulators_H4,43,4389,0.9797220323536113,8,0,False,True
+hub0.99,1,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Rest,targets_H4,116,9385,1.2360149174214172,8,0,False,True
+hub0.99,1,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Rest,regulators_H4,95,4389,2.1645021645021645,1,0,False,True
+hub0.99,1,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Rest,targets_H4,2,9385,0.021310602024507193,1,0,False,True
+hub0.99,1,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Rest,regulators_H4,64,4389,1.4581909318751425,6,0,False,True
+hub0.99,1,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Rest,targets_H4,38,9385,0.40490143846563664,6,0,False,False
+hub0.99,1,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Rest,regulators_H4,102,4389,2.3239917976760083,6,0,False,True
+hub0.99,1,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Rest,targets_H4,38,9385,0.40490143846563664,6,0,False,True
+hub0.99,1,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim8hr,regulators_H4,517,4573,11.305488738246227,18,1,False,True
+hub0.99,1,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim8hr,targets_H4,466,9468,4.92184199408534,18,1,True,False
+hub0.99,1,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim8hr,regulators_H4,398,4573,8.703258254974852,7,1,False,True
+hub0.99,1,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim8hr,targets_H4,41,9468,0.43303760033798055,7,1,True,False
+hub0.99,1,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim8hr,regulators_H4,360,4573,7.872293898972228,8,1,False,True
+hub0.99,1,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim8hr,targets_H4,469,9468,4.953527672158851,8,1,True,False
+hub0.99,1,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim8hr,regulators_H4,184,4573,4.023616881696917,0,0,False,True
+hub0.99,1,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim8hr,targets_H4,0,9468,0.0,0,0,False,True
+hub0.99,1,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim8hr,regulators_H4,327,4573,7.150666958233107,3,0,False,True
+hub0.99,1,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim8hr,targets_H4,388,9468,4.09801436417406,3,0,False,False
+hub0.99,1,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim8hr,regulators_H4,307,4573,6.713317297179095,10,1,False,True
+hub0.99,1,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim8hr,targets_H4,423,9468,4.467680608365019,10,1,True,False
+hub0.99,1,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim8hr,regulators_H4,287,4573,6.275967636125082,9,0,False,True
+hub0.99,1,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim8hr,targets_H4,230,9468,2.4292353189691593,9,0,False,False
+hub0.99,1,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim8hr,regulators_H4,142,4573,3.10518259348349,3,0,False,True
+hub0.99,1,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim8hr,targets_H4,5,9468,0.05280946345585129,3,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim8hr,regulators_H4,170,4573,3.717472118959108,2,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim8hr,targets_H4,265,9468,2.7989015631601184,2,0,False,False
+hub0.99,1,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim8hr,regulators_H4,335,4573,7.325606822654713,7,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim8hr,targets_H4,412,9468,4.351499788762146,7,0,False,False
+hub0.99,1,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim8hr,regulators_H4,52,4573,1.137109118740433,2,1,False,True
+hub0.99,1,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim8hr,targets_H4,24,9468,0.2534854245880862,2,1,True,False
+hub0.99,1,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim8hr,regulators_H4,372,4573,8.134703695604635,6,0,False,True
+hub0.99,1,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim8hr,targets_H4,229,9468,2.418673426277989,6,0,False,False
+hub0.99,1,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim8hr,regulators_H4,1,4573,0.021867483052700636,0,0,False,True
+hub0.99,1,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim8hr,targets_H4,0,9468,0.0,0,0,False,True
+hub0.99,1,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim8hr,regulators_H4,14,4573,0.3061447627378089,1,0,False,True
+hub0.99,1,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim8hr,targets_H4,5,9468,0.05280946345585129,1,0,False,True
+hub0.99,1,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim8hr,regulators_H4,101,4573,2.208615788322764,5,0,False,True
+hub0.99,1,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim8hr,targets_H4,158,9468,1.6687790452049007,5,0,False,False
+hub0.99,1,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim8hr,regulators_H4,89,4573,1.9462059916903565,1,0,False,True
+hub0.99,1,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim8hr,targets_H4,1,9468,0.010561892691170258,1,0,False,True
+hub0.99,1,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim8hr,regulators_H4,79,4573,1.7275311611633501,7,0,False,True
+hub0.99,1,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim8hr,targets_H4,64,9468,0.6759611322348965,7,0,False,False
+hub0.99,1,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim8hr,regulators_H4,131,4573,2.864640279903783,5,0,False,True
+hub0.99,1,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim8hr,targets_H4,56,9468,0.5914659907055344,5,0,False,False
+hub0.99,1,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim48hr,regulators_H4,422,4527,9.321846697592225,15,0,False,True
+hub0.99,1,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim48hr,targets_H4,436,9356,4.660111158614793,15,0,False,False
+hub0.99,1,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim48hr,regulators_H4,257,4527,5.6770488182019,9,0,False,True
+hub0.99,1,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim48hr,targets_H4,310,9356,3.3133817870884994,9,0,False,False
+hub0.99,1,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim48hr,regulators_H4,260,4527,5.743317870554451,10,0,False,True
+hub0.99,1,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim48hr,targets_H4,609,9356,6.509191962377084,10,0,False,False
+hub0.99,1,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim48hr,regulators_H4,171,4527,3.7773359840954273,1,0,False,True
+hub0.99,1,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim48hr,targets_H4,2,9356,0.021376656690893545,1,0,False,True
+hub0.99,1,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim48hr,regulators_H4,164,4527,3.6227081952728075,5,0,False,True
+hub0.99,1,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim48hr,targets_H4,146,9356,1.5604959384352288,5,0,False,False
+hub0.99,1,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim48hr,regulators_H4,194,4527,4.285398718798321,8,0,False,True
+hub0.99,1,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim48hr,targets_H4,544,9356,5.814450619923044,8,0,False,False
+hub0.99,1,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim48hr,regulators_H4,186,4527,4.108681245858184,8,0,False,True
+hub0.99,1,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim48hr,targets_H4,231,9356,2.4690038477982044,8,0,False,False
+hub0.99,1,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim48hr,regulators_H4,141,4527,3.1146454605699136,1,0,False,True
+hub0.99,1,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim48hr,targets_H4,1,9356,0.010688328345446772,1,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim48hr,regulators_H4,95,4527,2.0985199911641264,2,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim48hr,targets_H4,91,9356,0.9726378794356563,2,0,False,False
+hub0.99,1,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim48hr,regulators_H4,251,4527,5.544510713496797,6,0,False,True
+hub0.99,1,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim48hr,targets_H4,100,9356,1.0688328345446771,6,0,False,False
+hub0.99,1,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim48hr,regulators_H4,50,4527,1.104484205875856,3,0,False,True
+hub0.99,1,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim48hr,targets_H4,333,9356,3.559213339033775,3,0,False,False
+hub0.99,1,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim48hr,regulators_H4,313,4527,6.914071128782858,6,0,False,True
+hub0.99,1,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim48hr,targets_H4,219,9356,2.340743907652843,6,0,False,False
+hub0.99,1,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim48hr,regulators_H4,1,4527,0.02208968411751712,1,0,False,True
+hub0.99,1,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim48hr,targets_H4,6,9356,0.06412997007268063,1,0,False,True
+hub0.99,1,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim48hr,regulators_H4,9,4527,0.1988071570576541,1,0,False,True
+hub0.99,1,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim48hr,targets_H4,1,9356,0.010688328345446772,1,0,False,True
+hub0.99,1,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim48hr,regulators_H4,87,4527,1.9218025182239893,8,0,False,True
+hub0.99,1,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim48hr,targets_H4,74,9356,0.7909362975630612,8,0,False,False
+hub0.99,1,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim48hr,regulators_H4,44,4527,0.9719461011707533,1,0,False,True
+hub0.99,1,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim48hr,targets_H4,1,9356,0.010688328345446772,1,0,False,True
+hub0.99,1,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim48hr,regulators_H4,71,4527,1.5683675723437154,7,0,False,True
+hub0.99,1,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim48hr,targets_H4,153,9356,1.6353142368533562,7,0,False,False
+hub0.99,1,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim48hr,regulators_H4,99,4527,2.1868787276341948,8,0,False,True
+hub0.99,1,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim48hr,targets_H4,93,9356,0.9940145361265498,8,0,False,False
+hub0.95,5,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Rest,regulators_H4,253,4116,6.146744412050534,16,1,False,True
+hub0.95,5,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Rest,targets_H4,33,8092,0.4078101828966881,16,1,True,False
+hub0.95,5,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Rest,regulators_H4,127,4116,3.0855199222546164,6,0,False,True
+hub0.95,5,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Rest,targets_H4,111,8092,1.3717251606524963,6,0,False,False
+hub0.95,5,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Rest,regulators_H4,97,4116,2.3566569484936832,9,1,False,True
+hub0.95,5,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Rest,targets_H4,33,8092,0.4078101828966881,9,1,True,False
+hub0.95,5,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Rest,regulators_H4,60,4116,1.4577259475218658,0,0,False,True
+hub0.95,5,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Rest,targets_H4,0,8092,0.0,0,0,False,True
+hub0.95,5,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Rest,regulators_H4,66,4116,1.6034985422740524,2,1,False,True
+hub0.95,5,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Rest,targets_H4,12,8092,0.14829461196243204,2,1,True,False
+hub0.95,5,CD_DeLange_28067908_1,Crohn's disease,IMD,Rest,regulators_H4,58,4116,1.4091350826044704,7,1,False,True
+hub0.95,5,CD_DeLange_28067908_1,Crohn's disease,IMD,Rest,targets_H4,95,8092,1.1739990113692536,7,1,True,False
+hub0.95,5,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Rest,regulators_H4,59,4116,1.433430515063168,8,0,False,True
+hub0.95,5,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Rest,targets_H4,96,8092,1.1863568956994563,8,0,False,False
+hub0.95,5,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Rest,regulators_H4,38,4116,0.923226433430515,1,0,False,True
+hub0.95,5,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Rest,targets_H4,4,8092,0.049431537320810674,1,0,False,True
+hub0.95,5,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Rest,regulators_H4,82,4116,1.9922254616132167,1,1,False,True
+hub0.95,5,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Rest,targets_H4,4,8092,0.049431537320810674,1,1,True,False
+hub0.95,5,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Rest,regulators_H4,142,4116,3.4499514091350827,4,1,False,True
+hub0.95,5,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Rest,targets_H4,80,8092,0.9886307464162135,4,1,True,False
+hub0.95,5,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Rest,regulators_H4,9,4116,0.21865889212827988,1,1,False,True
+hub0.95,5,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Rest,targets_H4,24,8092,0.2965892239248641,1,1,True,False
+hub0.95,5,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Rest,regulators_H4,152,4116,3.69290573372206,6,0,False,True
+hub0.95,5,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Rest,targets_H4,82,8092,1.013346515076619,6,0,False,True
+hub0.95,5,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Rest,regulators_H4,1,4116,0.024295432458697766,1,0,False,True
+hub0.95,5,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Rest,targets_H4,4,8092,0.049431537320810674,1,0,False,True
+hub0.95,5,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Rest,regulators_H4,9,4116,0.21865889212827988,1,0,False,True
+hub0.95,5,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Rest,targets_H4,6,8092,0.07414730598121602,1,0,False,True
+hub0.95,5,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Rest,regulators_H4,17,4116,0.413022351797862,8,0,False,True
+hub0.95,5,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Rest,targets_H4,116,8092,1.4335145823035096,8,0,False,True
+hub0.95,5,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Rest,regulators_H4,42,4116,1.0204081632653061,1,0,False,True
+hub0.95,5,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Rest,targets_H4,2,8092,0.024715768660405337,1,0,False,True
+hub0.95,5,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Rest,regulators_H4,31,4116,0.7531584062196307,6,0,False,True
+hub0.95,5,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Rest,targets_H4,38,8092,0.46959960454770144,6,0,False,False
+hub0.95,5,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Rest,regulators_H4,42,4116,1.0204081632653061,6,0,False,True
+hub0.95,5,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Rest,targets_H4,38,8092,0.46959960454770144,6,0,False,True
+hub0.95,5,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim8hr,regulators_H4,290,4289,6.76148286313826,16,3,False,True
+hub0.95,5,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim8hr,targets_H4,43,8156,0.5272192251103482,16,3,True,False
+hub0.95,5,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim8hr,regulators_H4,205,4289,4.779668920494288,7,1,False,True
+hub0.95,5,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim8hr,targets_H4,41,8156,0.5026974006866111,7,1,True,False
+hub0.95,5,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim8hr,regulators_H4,161,4289,3.7537887619491723,7,2,False,True
+hub0.95,5,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim8hr,targets_H4,95,8156,1.1647866601275134,7,2,True,False
+hub0.95,5,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim8hr,regulators_H4,74,4289,1.725343903007694,0,0,False,True
+hub0.95,5,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim8hr,targets_H4,0,8156,0.0,0,0,False,True
+hub0.95,5,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim8hr,regulators_H4,172,4289,4.010258801585451,2,1,False,True
+hub0.95,5,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim8hr,targets_H4,6,8156,0.07356547327121138,2,1,True,False
+hub0.95,5,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim8hr,regulators_H4,154,4289,3.5905805549079037,9,2,False,True
+hub0.95,5,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim8hr,targets_H4,238,8156,2.918097106424718,9,2,True,False
+hub0.95,5,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim8hr,regulators_H4,142,4289,3.3107950571228724,8,1,False,True
+hub0.95,5,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim8hr,targets_H4,29,8156,0.3555664541441883,8,1,True,False
+hub0.95,5,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim8hr,regulators_H4,65,4289,1.5155047796689205,3,0,False,True
+hub0.95,5,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim8hr,targets_H4,5,8156,0.061304561059342816,3,0,False,True
+hub0.95,5,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim8hr,regulators_H4,79,4289,1.8419211937514572,1,1,False,True
+hub0.95,5,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim8hr,targets_H4,2,8156,0.024521824423737126,1,1,True,False
+hub0.95,5,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim8hr,regulators_H4,164,4289,3.82373513639543,6,1,False,True
+hub0.95,5,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim8hr,targets_H4,162,8156,1.9862677783227072,6,1,True,False
+hub0.95,5,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim8hr,regulators_H4,18,4289,0.4196782466775472,2,1,False,True
+hub0.95,5,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim8hr,targets_H4,24,8156,0.2942618930848455,2,1,True,False
+hub0.95,5,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim8hr,regulators_H4,197,4289,4.593145255304266,5,1,False,True
+hub0.95,5,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim8hr,targets_H4,29,8156,0.3555664541441883,5,1,True,False
+hub0.95,5,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim8hr,regulators_H4,0,4289,0.0,0,0,False,True
+hub0.95,5,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim8hr,targets_H4,0,8156,0.0,0,0,False,True
+hub0.95,5,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim8hr,regulators_H4,5,4289,0.11657729074376312,1,0,False,True
+hub0.95,5,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim8hr,targets_H4,5,8156,0.061304561059342816,1,0,False,True
+hub0.95,5,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim8hr,regulators_H4,39,4289,0.9093028678013523,5,0,False,True
+hub0.95,5,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim8hr,targets_H4,158,8156,1.937224129475233,5,0,False,False
+hub0.95,5,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim8hr,regulators_H4,43,4289,1.0025647003963627,1,0,False,True
+hub0.95,5,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim8hr,targets_H4,1,8156,0.012260912211868563,1,0,False,True
+hub0.95,5,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim8hr,regulators_H4,25,4289,0.5828864537188155,7,0,False,True
+hub0.95,5,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim8hr,targets_H4,64,8156,0.784698381559588,7,0,False,False
+hub0.95,5,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim8hr,regulators_H4,46,4289,1.0725110748426208,5,0,False,True
+hub0.95,5,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim8hr,targets_H4,56,8156,0.6866110838646395,5,0,False,False
+hub0.95,5,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim48hr,regulators_H4,236,4240,5.566037735849057,14,1,False,True
+hub0.95,5,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim48hr,targets_H4,155,7715,2.0090732339598185,14,1,True,False
+hub0.95,5,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim48hr,regulators_H4,120,4240,2.830188679245283,8,1,False,True
+hub0.95,5,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim48hr,targets_H4,17,7715,0.220349967595593,8,1,True,False
+hub0.95,5,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim48hr,regulators_H4,109,4240,2.5707547169811322,7,3,False,True
+hub0.95,5,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim48hr,targets_H4,32,7715,0.4147764095917045,7,3,True,False
+hub0.95,5,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim48hr,regulators_H4,67,4240,1.580188679245283,1,0,False,True
+hub0.95,5,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim48hr,targets_H4,2,7715,0.02592352559948153,1,0,False,True
+hub0.95,5,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim48hr,regulators_H4,72,4240,1.6981132075471699,4,1,False,True
+hub0.95,5,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim48hr,targets_H4,6,7715,0.07777057679844458,4,1,True,False
+hub0.95,5,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim48hr,regulators_H4,75,4240,1.7688679245283019,6,2,False,True
+hub0.95,5,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim48hr,targets_H4,38,7715,0.49254698639014904,6,2,True,False
+hub0.95,5,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim48hr,regulators_H4,67,4240,1.580188679245283,7,1,False,True
+hub0.95,5,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim48hr,targets_H4,22,7715,0.2851587815942968,7,1,True,False
+hub0.95,5,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim48hr,regulators_H4,66,4240,1.5566037735849056,1,0,False,True
+hub0.95,5,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim48hr,targets_H4,1,7715,0.012961762799740765,1,0,False,True
+hub0.95,5,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim48hr,regulators_H4,47,4240,1.1084905660377358,2,0,False,True
+hub0.95,5,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim48hr,targets_H4,91,7715,1.1795204147764096,2,0,False,False
+hub0.95,5,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim48hr,regulators_H4,117,4240,2.759433962264151,6,0,False,True
+hub0.95,5,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim48hr,targets_H4,100,7715,1.2961762799740766,6,0,False,False
+hub0.95,5,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim48hr,regulators_H4,21,4240,0.49528301886792453,2,1,False,True
+hub0.95,5,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim48hr,targets_H4,34,7715,0.440699935191186,2,1,True,False
+hub0.95,5,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim48hr,regulators_H4,165,4240,3.891509433962264,5,1,False,True
+hub0.95,5,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim48hr,targets_H4,11,7715,0.1425793907971484,5,1,True,False
+hub0.95,5,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim48hr,regulators_H4,0,4240,0.0,1,0,False,True
+hub0.95,5,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim48hr,targets_H4,6,7715,0.07777057679844458,1,0,False,True
+hub0.95,5,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim48hr,regulators_H4,4,4240,0.09433962264150944,1,0,False,True
+hub0.95,5,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim48hr,targets_H4,1,7715,0.012961762799740765,1,0,False,True
+hub0.95,5,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim48hr,regulators_H4,37,4240,0.8726415094339622,8,0,False,True
+hub0.95,5,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim48hr,targets_H4,74,7715,0.9591704471808166,8,0,False,False
+hub0.95,5,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim48hr,regulators_H4,23,4240,0.5424528301886793,1,0,False,True
+hub0.95,5,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim48hr,targets_H4,1,7715,0.012961762799740765,1,0,False,True
+hub0.95,5,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim48hr,regulators_H4,30,4240,0.7075471698113207,6,1,False,True
+hub0.95,5,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim48hr,targets_H4,28,7715,0.36292935839274143,6,1,True,False
+hub0.95,5,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim48hr,regulators_H4,36,4240,0.8490566037735849,8,0,False,True
+hub0.95,5,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim48hr,targets_H4,93,7715,1.2054439403758912,8,0,False,False
+hub0.90,10,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Rest,regulators_H4,148,3774,3.9215686274509802,16,1,False,True
+hub0.90,10,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Rest,targets_H4,33,6393,0.5161895823557016,16,1,True,False
+hub0.90,10,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Rest,regulators_H4,69,3774,1.8282988871224166,5,1,False,True
+hub0.90,10,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Rest,targets_H4,29,6393,0.45362114813076804,5,1,True,False
+hub0.90,10,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Rest,regulators_H4,52,3774,1.377848436671966,9,1,False,True
+hub0.90,10,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Rest,targets_H4,33,6393,0.5161895823557016,9,1,True,False
+hub0.90,10,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Rest,regulators_H4,31,3774,0.8214096449390567,0,0,False,True
+hub0.90,10,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Rest,targets_H4,0,6393,0.0,0,0,False,True
+hub0.90,10,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Rest,regulators_H4,37,3774,0.9803921568627451,2,1,False,True
+hub0.90,10,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Rest,targets_H4,12,6393,0.18770530267480057,2,1,True,False
+hub0.90,10,CD_DeLange_28067908_1,Crohn's disease,IMD,Rest,regulators_H4,29,3774,0.7684154742978272,6,2,False,True
+hub0.90,10,CD_DeLange_28067908_1,Crohn's disease,IMD,Rest,targets_H4,61,6393,0.9541686219302362,6,2,True,False
+hub0.90,10,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Rest,regulators_H4,30,3774,0.794912559618442,7,1,False,True
+hub0.90,10,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Rest,targets_H4,62,6393,0.9698107304864696,7,1,True,False
+hub0.90,10,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Rest,regulators_H4,16,3774,0.4239533651298357,1,0,False,True
+hub0.90,10,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Rest,targets_H4,4,6393,0.06256843422493352,1,0,False,True
+hub0.90,10,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Rest,regulators_H4,52,3774,1.377848436671966,1,1,False,True
+hub0.90,10,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Rest,targets_H4,4,6393,0.06256843422493352,1,1,True,False
+hub0.90,10,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Rest,regulators_H4,80,3774,2.1197668256491786,3,2,False,True
+hub0.90,10,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Rest,targets_H4,7,6393,0.10949475989363366,3,2,True,False
+hub0.90,10,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Rest,regulators_H4,7,3774,0.18547959724430313,1,1,False,True
+hub0.90,10,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Rest,targets_H4,24,6393,0.37541060534960113,1,1,True,False
+hub0.90,10,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Rest,regulators_H4,90,3774,2.384737678855326,6,0,False,True
+hub0.90,10,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Rest,targets_H4,82,6393,1.2826529016111372,6,0,False,True
+hub0.90,10,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Rest,regulators_H4,0,3774,0.0,1,0,False,True
+hub0.90,10,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Rest,targets_H4,4,6393,0.06256843422493352,1,0,False,True
+hub0.90,10,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Rest,regulators_H4,4,3774,0.10598834128245893,1,0,False,True
+hub0.90,10,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Rest,targets_H4,6,6393,0.09385265133740028,1,0,False,True
+hub0.90,10,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Rest,regulators_H4,8,3774,0.21197668256491786,8,0,False,True
+hub0.90,10,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Rest,targets_H4,116,6393,1.8144845925230721,8,0,False,True
+hub0.90,10,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Rest,regulators_H4,12,3774,0.3179650238473768,1,0,False,True
+hub0.90,10,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Rest,targets_H4,2,6393,0.03128421711246676,1,0,False,True
+hub0.90,10,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Rest,regulators_H4,14,3774,0.37095919448860626,5,1,False,True
+hub0.90,10,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Rest,targets_H4,14,6393,0.21898951978726733,5,1,True,False
+hub0.90,10,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Rest,regulators_H4,24,3774,0.6359300476947536,6,0,False,True
+hub0.90,10,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Rest,targets_H4,38,6393,0.5944001251368685,6,0,False,True
+hub0.90,10,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim8hr,regulators_H4,147,3935,3.735705209656925,16,3,False,True
+hub0.90,10,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim8hr,targets_H4,43,6502,0.6613349738541987,16,3,True,False
+hub0.90,10,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim8hr,regulators_H4,100,3935,2.5412960609911055,7,1,False,True
+hub0.90,10,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim8hr,targets_H4,41,6502,0.630575207628422,7,1,True,False
+hub0.90,10,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim8hr,regulators_H4,73,3935,1.855146124523507,6,3,False,True
+hub0.90,10,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim8hr,targets_H4,18,6502,0.27683789603199016,6,3,True,False
+hub0.90,10,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim8hr,regulators_H4,24,3935,0.6099110546378653,0,0,False,True
+hub0.90,10,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim8hr,targets_H4,0,6502,0.0,0,0,False,True
+hub0.90,10,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim8hr,regulators_H4,89,3935,2.261753494282084,2,1,False,True
+hub0.90,10,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim8hr,targets_H4,6,6502,0.09227929867733005,2,1,True,False
+hub0.90,10,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim8hr,regulators_H4,68,3935,1.7280813214739517,8,3,False,True
+hub0.90,10,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim8hr,targets_H4,29,6502,0.44601661027376194,8,3,True,False
+hub0.90,10,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim8hr,regulators_H4,63,3935,1.6010165184243965,8,1,False,True
+hub0.90,10,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim8hr,targets_H4,29,6502,0.44601661027376194,8,1,True,False
+hub0.90,10,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim8hr,regulators_H4,29,3935,0.7369758576874206,3,0,False,True
+hub0.90,10,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim8hr,targets_H4,5,6502,0.07689941556444171,3,0,False,True
+hub0.90,10,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim8hr,regulators_H4,36,3935,0.9148665819567979,1,1,False,True
+hub0.90,10,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim8hr,targets_H4,2,6502,0.030759766225776683,1,1,True,False
+hub0.90,10,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim8hr,regulators_H4,74,3935,1.880559085133418,5,2,False,True
+hub0.90,10,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim8hr,targets_H4,36,6502,0.5536757920639803,5,2,True,False
+hub0.90,10,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim8hr,regulators_H4,10,3935,0.25412960609911056,2,1,False,True
+hub0.90,10,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim8hr,targets_H4,24,6502,0.3691171947093202,2,1,True,False
+hub0.90,10,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim8hr,regulators_H4,104,3935,2.6429479034307497,5,1,False,True
+hub0.90,10,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim8hr,targets_H4,29,6502,0.44601661027376194,5,1,True,False
+hub0.90,10,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim8hr,regulators_H4,0,3935,0.0,0,0,False,True
+hub0.90,10,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim8hr,targets_H4,0,6502,0.0,0,0,False,True
+hub0.90,10,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim8hr,regulators_H4,4,3935,0.10165184243964422,1,0,False,True
+hub0.90,10,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim8hr,targets_H4,5,6502,0.07689941556444171,1,0,False,True
+hub0.90,10,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim8hr,regulators_H4,22,3935,0.5590851334180432,4,1,False,True
+hub0.90,10,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim8hr,targets_H4,49,6502,0.7536142725315288,4,1,True,False
+hub0.90,10,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim8hr,regulators_H4,20,3935,0.5082592121982211,1,0,False,True
+hub0.90,10,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim8hr,targets_H4,1,6502,0.015379883112888341,1,0,False,True
+hub0.90,10,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim8hr,regulators_H4,14,3935,0.35578144853875476,5,2,False,True
+hub0.90,10,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim8hr,targets_H4,32,6502,0.4921562596124269,5,2,True,False
+hub0.90,10,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim8hr,regulators_H4,16,3935,0.40660736975857686,4,1,False,True
+hub0.90,10,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim8hr,targets_H4,26,6502,0.3998769609350969,4,1,True,False
+hub0.90,10,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim48hr,regulators_H4,143,3884,3.681771369721936,12,3,False,True
+hub0.90,10,AITD_Saevarsdottir_32581359_1,Autoimmune thyroid disease,IMD,Stim48hr,targets_H4,20,6035,0.33140016570008285,12,3,True,False
+hub0.90,10,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim48hr,regulators_H4,61,3884,1.5705458290422245,8,1,False,True
+hub0.90,10,ASTAO_Ferreira_30929738_1,Adult-onset asthma,IMD,Stim48hr,targets_H4,17,6035,0.28169014084507044,8,1,True,False
+hub0.90,10,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim48hr,regulators_H4,52,3884,1.3388259526261586,6,4,False,True
+hub0.90,10,ASTCO_Ferreira_30929738_1,Childhood-onset asthma,IMD,Stim48hr,targets_H4,15,6035,0.24855012427506215,6,4,True,False
+hub0.90,10,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim48hr,regulators_H4,31,3884,0.7981462409886715,1,0,False,True
+hub0.90,10,AST_Sakaue_doi1011012020102320213652_1,Asthma (EAS),IMD,Stim48hr,targets_H4,2,6035,0.033140016570008285,1,0,False,True
+hub0.90,10,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim48hr,regulators_H4,38,3884,0.9783728115345005,4,1,False,True
+hub0.90,10,ATD_BuduAggrey_37794016_1,Atopic dermatitis,IMD,Stim48hr,targets_H4,6,6035,0.09942004971002485,4,1,True,False
+hub0.90,10,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim48hr,regulators_H4,28,3884,0.7209062821833162,6,2,False,True
+hub0.90,10,CD_DeLange_28067908_1,Crohn's disease,IMD,Stim48hr,targets_H4,38,6035,0.6296603148301574,6,2,True,False
+hub0.90,10,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim48hr,regulators_H4,23,3884,0.592173017507724,7,1,False,True
+hub0.90,10,IBD_DeLange_28067908_1,Inflammatory bowel disease,IMD,Stim48hr,targets_H4,22,6035,0.36454018227009116,7,1,True,False
+hub0.90,10,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim48hr,regulators_H4,31,3884,0.7981462409886715,1,0,False,True
+hub0.90,10,UC_DeLange_28067908_1,Ulcerative colitis,IMD,Stim48hr,targets_H4,1,6035,0.016570008285004142,1,0,False,True
+hub0.90,10,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim48hr,regulators_H4,27,3884,0.6951596292481977,1,1,False,True
+hub0.90,10,RA_Ishigaki_36333501_1,Rheumatoid arthritis (EAS),IMD,Stim48hr,targets_H4,1,6035,0.016570008285004142,1,1,True,False
+hub0.90,10,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim48hr,regulators_H4,51,3884,1.31307929969104,5,1,False,True
+hub0.90,10,RA_Ishigaki_36333501_2,Rheumatoid arthritis (EUR),IMD,Stim48hr,targets_H4,11,6035,0.18227009113504558,5,1,True,False
+hub0.90,10,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim48hr,regulators_H4,12,3884,0.30895983522142123,2,1,False,True
+hub0.90,10,SLE_Bentham_26502338_1,Systemic lupus erythematosus,IMD,Stim48hr,targets_H4,34,6035,0.5633802816901409,2,1,True,False
+hub0.90,10,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim48hr,regulators_H4,86,3884,2.214212152420185,5,1,False,True
+hub0.90,10,T1D_Robertson_34127860_1,Type 1 diabetes,IMD,Stim48hr,targets_H4,11,6035,0.18227009113504558,5,1,True,False
+hub0.90,10,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim48hr,regulators_H4,0,3884,0.0,1,0,False,True
+hub0.90,10,ADFH_Jansen_30617256_1,Alzheimer's disease (proxy),non-IMD,Stim48hr,targets_H4,6,6035,0.09942004971002485,1,0,False,True
+hub0.90,10,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim48hr,regulators_H4,2,3884,0.05149330587023687,1,0,False,True
+hub0.90,10,IS_Sakaue_34594039_1,Ischaemic stroke,non-IMD,Stim48hr,targets_H4,1,6035,0.016570008285004142,1,0,False,True
+hub0.90,10,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim48hr,regulators_H4,18,3884,0.46343975283213185,7,1,False,True
+hub0.90,10,MYOI_Sakaue_34594039_1,Myocardial infarction,non-IMD,Stim48hr,targets_H4,46,6035,0.7622203811101905,7,1,True,False
+hub0.90,10,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim48hr,regulators_H4,11,3884,0.28321318228630277,1,0,False,True
+hub0.90,10,OA_McDonald_36411363_3,Osteoarthritis,non-IMD,Stim48hr,targets_H4,1,6035,0.016570008285004142,1,0,False,True
+hub0.90,10,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim48hr,regulators_H4,18,3884,0.46343975283213185,5,2,False,True
+hub0.90,10,SCZ_Pardiñas_29483656_1,Schizophrenia,non-IMD,Stim48hr,targets_H4,23,6035,0.38111019055509526,5,2,True,False
+hub0.90,10,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim48hr,regulators_H4,17,3884,0.4376930998970134,7,1,False,True
+hub0.90,10,T2D_Xue_30054458_1,Type 2 diabetes,non-IMD,Stim48hr,targets_H4,42,6035,0.695940347970174,7,1,True,False
