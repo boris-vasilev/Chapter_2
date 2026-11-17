@@ -1,7 +1,7 @@
 """Panel A - toy network (schematic) and, A2, how many genes each knockdown changes.
 
 Left (schematic, editable): a row of 20 genes, 5 of them colocalised anchors
-(navy, spread out); ordinary regulators (knockdowns) change 1-3 genes each,
+(navy, spread out), 4 of which have 2-3 small grey downstream targets; ordinary regulators (knockdowns) change 1-3 genes each,
 mostly non-anchors; one hub changes 12 of the 20, evenly spread, and so hits 3
 anchors by chance (navy edges). Drawn with matplotlib shapes; svg.fonttype =
 "none" keeps labels as <text>.
@@ -41,7 +41,8 @@ GENE_X = np.linspace(10, 140, 20)          # middle row: 20 genes
 ANCHORS = {2, 6, 11, 15, 18}               # spread out, not grouped
 HUB_TO = [0, 2, 3, 5, 7, 8, 10, 11, 13, 15, 17, 19]   # 12 of 20, evenly spread -> hits anchors 2, 11, 15
 REGS = [(15, [1, 3]), (38, [6, 7]), (58, [9]), (98, [12, 14]), (125, [17, 19])]   # (x, genes hit)
-R_GENE, R_REG = 2.6, 3.0
+TARGETS = {6: [44, 56], 11: [72, 84, 96], 15: [106, 118], 18: [128, 140]}   # anchor -> target x (4 of 5 anchors)
+R_GENE, R_REG, R_TGT = 2.6, 3.0, 1.6
 
 
 def node(ax, x, y, r, fc, ec="none"):
@@ -56,9 +57,12 @@ def edge(ax, a, b, color=ps.GREY, lw=1.5):
 
 def schematic(ax):
     """A hub reaches anchors by chance: it changes 12 of 20 genes, 3 of which happen to be anchors."""
-    yr, yg = 108, 62
+    yr, yg, yt = 116, 82, 52
     genes = [node(ax, x, yg, R_GENE, ps.NAVY) if i in ANCHORS else node(ax, x, yg, R_GENE, "white", ps.GREY)
              for i, x in enumerate(GENE_X)]
+    for a, xs in TARGETS.items():                     # downstream targets: small, grey, thin edges
+        for x in xs:
+            edge(ax, genes[a], node(ax, x, yt, R_TGT, ps.GREY), lw=1.0)
     for x, hits in REGS:
         r = node(ax, x, yr, R_REG, ps.TEXT)
         for g in hits:
@@ -66,12 +70,13 @@ def schematic(ax):
     hub = node(ax, 78, yr, 1.3 * R_REG, ps.TEXT)
     for g in HUB_TO:
         edge(ax, hub, genes[g], color=ps.NAVY if g in ANCHORS else ps.GREY, lw=2.2 if g in ANCHORS else 1.5)
-    ax.text(8, 124, "regulators", va="center")
-    ax.text(84, 122, "hub: changes\nmany genes", va="center", linespacing=1.05)
-    node(ax, 12, 34, R_GENE, ps.NAVY)
-    ax.text(18, 34, "colocalised (anchor) genes", va="center")
-    node(ax, 12, 20, R_GENE, "white", ps.GREY)
-    ax.text(18, 20, "other genes", va="center")
+    ax.text(8, 131, "regulators", va="center")
+    ax.text(84, 129, "hub: changes\nmany genes", va="center", linespacing=1.05)
+    ax.text(2, yt, "targets", va="center")
+    node(ax, 12, 26, R_GENE, ps.NAVY)
+    ax.text(18, 26, "colocalised (anchor) genes", va="center")
+    node(ax, 12, 13, R_GENE, "white", ps.GREY)
+    ax.text(18, 13, "other genes", va="center")
 
 
 # ------------------------------------------------------------ A2 data
