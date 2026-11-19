@@ -14,10 +14,10 @@ import re
 import numpy as np
 from colorspacious import cspace_convert
 
-import panel_A, panel_B, panel_C, panel_D, panel_G
+import panel_A, panel_B, panel_C, panel_D, panel_D2, panel_G
 import poster_style as ps
 
-PANELS = [("A", panel_A), ("B", panel_B), ("C", panel_C), ("D", panel_D), ("G", panel_G)]
+PANELS = [("A", panel_A), ("B", panel_B), ("C", panel_C), ("D", panel_D), ("D2", panel_D2), ("G", panel_G)]
 # panel_F.py (in-degree vs expression) is chapter-only: run it on its own -> out/chapter/.
 CVD = {"normal": None,
        "deuteranopia": {"name": "sRGB1+CVD", "cvd_type": "deuteranomaly", "severity": 100},

@@ -39,7 +39,7 @@ def rel(path):
 # ---------------------------------------------------------------- style
 MM = 1 / 25.4
 WIDTH_MM = 255
-HEIGHT_MM = {"A": 140, "B": 190, "C": 190, "D": 140, "G": 150,
+HEIGHT_MM = {"A": 140, "B": 190, "C": 190, "D": 140, "D2": 110, "G": 150,
              "F": 140}  # F: chapter use only (out/chapter/), not in the poster build
 MIN_PT = 24
 
