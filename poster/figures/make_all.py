@@ -22,7 +22,7 @@ PANELS = [("A", panel_A), ("B", panel_B), ("C", panel_C), ("D", panel_D), ("D2",
 CVD = {"normal": None,
        "deuteranopia": {"name": "sRGB1+CVD", "cvd_type": "deuteranomaly", "severity": 100},
        "protanopia": {"name": "sRGB1+CVD", "cvd_type": "protanomaly", "severity": 100}}
-USED = {"IMD": ps.IMD, "control": ps.CONTROL, "null": ps.GREY, "reference": ps.NAVY}
+USED = {"IMD": ps.IMD, "control": ps.CONTROL, "null": ps.GREY, "reference": ps.NAVY, "knockdown": ps.TEAL}
 
 
 def delta_e(a, b, sim):
@@ -79,7 +79,7 @@ def main():
            "IBD–CD, IBD–UC, CD–UC (de Lange 2017), COA–AOA (Ferreira 2019) and RA-EAS–RA-EUR (Ishigaki 2022). "
            "12 IMDs give 66 pairs; 66 − 5 = 61. Other hub-exclusion tables built with "
            "`vis/hub_exclusion/hxcommon.py` `RELATED` do not treat CD–UC as related and so have 62.",
-           "- **Hubs.** Ranked per condition by `n_total_de_genes` (all DEGs of the knockdown, before the "
+           "- **Broad knockdowns (\"hubs\" in file names).** Ranked per condition by `n_total_de_genes` (all DEGs of the knockdown, before the "
            "|logFC| ≥ 0.5 edge filter); labelled 'number of genes changed'. Hub counts in G come from the pipeline "
            "list `results/hub_lists/hub_lists/hubs_0.90-0.95-0.99.csv`. "
            "`figures/hub_exclusion/data/hub_regulators.csv` has one extra hub at 10% in Rest (B4GALT7) and 48 h "
@@ -96,7 +96,7 @@ def main():
            "## Colour check (CVD simulation)", "",
            "colorspacious, CAM02-UCS ΔE, simulated at 100% severity. Minimum over the colour pairs used: "
            + ", ".join(f"{k} {v:.1f}" for k, v in worst.items())
-           + ". Teal #00A788 is reserved and not used.", ""] + cvd_rows + [""]
+           + ". Teal #00A788 marks knockdowns in the panel A schematic only.", ""] + cvd_rows + [""]
     (ps.OUT.parent / "NUMBERS.md").write_text("\n".join(md))
 
     cap = ["# Draft captions (1–2 sentences of message, then key and sample sizes)", "",

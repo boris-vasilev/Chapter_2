@@ -14,7 +14,7 @@ import pandas as pd
 
 import poster_style as ps
 
-SETS = [("anchors", "Anchors"), ("regulators", "Regulators"), ("targets", "Targets")]
+SETS = [("anchors", "Coloc genes"), ("regulators", "Regulators"), ("targets", "Targets")]
 FLOOR = 0.1  # null / CI values below this are drawn at the axis floor
 
 
@@ -132,7 +132,7 @@ def main():
     from matplotlib.patches import Patch
     handles = [Line2D([], [], marker="o", ls="", color=ps.GREY, ms=8, label="Matched null draws"),
                Line2D([], [], marker="o", color=ps.IMD, ms=13, lw=3, label="Observed (95% CI)"),
-               Patch(color=ps.GREY, alpha=0.25, label="Null 95% range")]
+               Patch(color=ps.GREY, alpha=0.25, label="Middle 95% of null draws")]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2,
                handletextpad=0.4, columnspacing=1.5)
     fig.text(0.01, 0.80, f"n = {n_traits} traits, {n_runs} runs, {n_draws} draws each",
@@ -140,12 +140,12 @@ def main():
     ps.save(fig, "panel_C", bands)
 
     caption = (
-        "Colocalised anchor genes carry more heritability than every one of "
-        f"{n_draws} sets of property-matched random anchors (matched on baseline expression and "
+        "Coloc genes carry more heritability than every one of "
+        f"{n_draws} sets of property-matched random genes (matched on baseline expression and "
         "number of regulators and targets in the Perturb-seq network), but the regulator and target "
-        f"sets they expand to mostly do not: {n_in} expanded sets lie inside the null's 95% range "
+        f"sets they expand to mostly do not: {n_in} expanded sets lie inside the middle 95% of null draws "
         f"(above it: {outside_txt}). "
-        f"Grey, null draws; blue, observed with 95% CI; anchors p = {p_floor:.3f} (minimum attainable "
+        f"Grey, null draws; blue, observed with 95% CI; coloc genes p = {p_floor:.3f} (minimum attainable "
         f"with {n_draws} draws). n = {n_traits} immune-mediated traits (AITD, autoimmune thyroid disease; "
         f"COA, childhood-onset asthma), {n_runs} trait × condition runs; null values ≤ 0.1 drawn at 0.1.")
     return num.rows, caption

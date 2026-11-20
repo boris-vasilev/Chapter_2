@@ -74,7 +74,7 @@ def main():
     for lab, s in zip(ax.get_xticklabels(), order):
         lab.set_color(ps.GROUP_COLOR[d.group[s]])
     ax.tick_params(axis="x", length=0)
-    fig.text(0.02, 0.80, "Regulators also reached from random matched anchors (%)", ha="left")
+    fig.text(0.02, 0.80, "Regulators also reached from random matched genes (%)", ha="left")
 
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], marker=ps.COND_MARKER[c], ls="", color=ps.TEXT, ms=9, label=ps.COND_LABEL[c])
@@ -88,9 +88,9 @@ def main():
     hl = pd.read_csv(ps.HL).query("annot == 'regulators_H4' and status == 'fitted'")   # traits shown in panel B
     extra = "; ".join(f"{d.abbrev[s]}, {d.display_name[s]}" for s in order if s not in set(hl.study))
     caption = (
-        f"Random property-matched anchors recover about 40% of the same upstream regulators "
+        f"Random property-matched genes recover about 40% of the same regulators "
         f"(median over immune-mediated traits {imd_range}; non-IMD controls {ctl_txt}, Rest / 8 h / 48 h). "
-        f"Each point is the median over 200 sets of random anchors matched gene by gene on baseline expression "
+        f"Each point is the median over 200 sets of random genes matched gene by gene on baseline expression "
         f"and number of regulators and targets, expanded with the same rules; bars, 2.5–97.5% of draws. "
         f"n = {(t.group == 'IMD').sum() // 3} immune-mediated (blue) and {(t.group == 'control').sum() // 3} "
         f"non-IMD control traits (orange) × 3 conditions. Abbreviations as in panel B; {extra}.")

@@ -112,18 +112,15 @@ def main():
     plotted = pd.concat([ov.assign(panel="overlap"), t.assign(panel="tau_star")], ignore_index=True)
     ps.save(fig, "panel_G", plotted)
 
+    rng = lambda v: f"{min(v):.2f}–{max(v):.2f}"   # range over Rest / 8 h / 48 h
+    ii0 = [ii.hub[(0, c)] for c in ps.CONDS]
+    ii10 = [ii.hub[(10, c)] for c in ps.CONDS]
+    num.add("IMD–IMD median Jaccard, range over conditions: all kept | top 10% broad knockdowns removed",
+            f"{rng(ii0)} | {rng(ii10)}", so, "hub", "min–max over Rest / 8 h / 48 h")
     caption = (
-        f"Removing the knockdowns that change the most genes (hubs) shrinks the overlap between traits' regulator "
-        f"sets, whereas removing the same number of random knockdowns does not: median Jaccard index between "
-        f"immune-mediated traits (Rest / 8 h / 48 h) falls from {j0} to {jh} with the top 10% of hubs removed, "
-        f"against {jr} after random removal. Immune-mediated regulator τ* falls from {t0} to {t10}, consistent with "
-        f"hubs carrying much of the signal; but no S-LDSC refit with random removal exists and the median "
-        f"regulator set shrinks from {s0}% to {s10}% of knockdowns, so the τ* decline may partly reflect smaller "
-        f"sets. Grey, median and 2.5–97.5% band over 50 random removals; τ* medians over traits have no CI "
-        f"(blue, 12 immune-mediated traits; orange, {ctl_fit} of 6 non-IMD control traits with a regulator "
-        f"estimate). n = {npairs['IMD–IMD']} IMD–IMD, {npairs['IMD–control']} IMD–control and "
-        f"{npairs['control–control']} control–control pairs; pairs of GWAS from the same study are excluded "
-        f"(IBD, Crohn's disease and ulcerative colitis; the two asthma and the two rheumatoid arthritis GWAS).")
+        f"Removing the top 10% of broad knockdowns cuts IMD–IMD overlap from {rng(ii0)} to {rng(ii10)}; removing "
+        f"as many random knockdowns does not. τ* also falls, possibly partly because sets shrink (no random-removal "
+        f"refit; n = {npairs['IMD–IMD']} IMD pairs, 50 random removals).")
     return num.rows, caption
 
 

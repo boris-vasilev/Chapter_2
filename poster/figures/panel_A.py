@@ -1,14 +1,15 @@
-"""Panel A - toy network (schematic) and, A2, how many genes each knockdown changes.
+"""Panel A - A1 regulators and A2 targets of coloc genes (schematic) and, right (A3), how many genes
+each knockdown changes.
 
-Left (schematic, editable): a row of 20 genes, 5 of them colocalised anchors
-(navy, spread out), 4 of which have 2-3 small grey downstream targets; ordinary regulators (knockdowns) change 1-3 genes each,
-mostly non-anchors; one broad-effect knockdown (a hub) changes 12 of the 20,
-evenly spread, and so hits 3 anchors by chance (navy edges). Every edge is a
-dashed arrow (knockdown effect, direct or indirect) with one absolute dash
-pattern (DASH_MM / GAP_MM) and width >= 1.5 pt. Drawn with matplotlib shapes;
-svg.fonttype = "none" keeps labels as <text>.
+Left (schematic, editable): A1, a row of 10 genes, 3 of them coloc genes (navy);
+4 ordinary knockdowns (teal) change 1-2 genes each; one broad knockdown (teal,
+larger) changes 7 of the 10, 2 of them coloc genes (navy edges). A2, the 3 coloc
+genes each with 2-3 small grey targets. Every edge is a dashed arrow (knockdown
+effect, direct or indirect) with one absolute dash pattern (DASH_MM / GAP_MM)
+and width >= 1.5 pt. Drawn with matplotlib shapes; svg.fonttype = "none" keeps
+labels as <text>. Also logs the coloc gene counts used in the Introduction.
 
-Right (A2, data): share of knockdowns that change at least k genes, per
+Right (A3, data): share of knockdowns that change at least k genes, per
 culture condition (log-log, as Fig. 2.2A in vis/05_perturbation_graph.py), for
 the number of genes changed used to rank hubs (n_total_de_genes) over the hub
 population (on-target significant knockdowns in >= 50 cells,
@@ -38,15 +39,15 @@ LINE = {"Rest": "-", "Stim8hr": "--", "Stim48hr": ":"}
 MM_PT = 72 / 25.4
 
 
-# ------------------------------------------------------------ schematic
-GENE_X = np.linspace(10, 140, 20)          # middle row: 20 genes
-ANCHORS = {2, 6, 11, 15, 18}               # spread out, not grouped
-HUB_TO = [0, 2, 3, 5, 7, 8, 10, 11, 13, 15, 17, 19]   # 12 of 20, evenly spread -> hits anchors 2, 11, 15
-REGS = [(15, [1, 3]), (38, [6, 7]), (58, [9]), (98, [12, 14]), (125, [17, 19])]   # (x, genes hit)
-TARGETS = {6: [44, 56], 11: [72, 84, 96], 15: [106, 118], 18: [128, 140]}   # anchor -> target x (4 of 5 anchors)
+# ------------------------------------------------------------ schematic (A1 regulators, A2 targets)
+GENE_X = np.linspace(10, 145, 10)          # A1 bottom row: 10 genes
+COLOC = {1, 4, 8}                          # 3 coloc genes, spread out
+KD = [(12, [0, 2]), (40, [3, 4]), (115, [7]), (142, [8, 9])]   # ordinary knockdowns: (x, genes changed)
+BROAD_X, BROAD_TO = 78, [0, 1, 3, 5, 6, 8, 9]                  # 7 of 10 genes, 2 of them coloc genes (1, 8)
+A2_TARGETS = {25: [12, 25, 38], 75: [65, 85], 125: [112, 125, 138]}   # coloc gene x -> target x
 R_GENE, R_REG, R_TGT = 2.6, 3.0, 1.6
 DASH_MM, GAP_MM = 3.5, 1.8                 # absolute dash / gap length at print size (same for every edge)
-LW_EDGE, LW_ANCHOR = 1.6, 2.4              # pt; >= 1.5 pt so dashes print
+LW_EDGE, LW_ANCHOR = 1.6, 2.4              # pt; >= 1.5 pt so dashes print; LW_ANCHOR: broad -> coloc edges
 
 
 def node(ax, x, y, r, fc, ec="none"):
@@ -69,33 +70,53 @@ def edge(ax, a, b, color=ps.GREY, lw=LW_EDGE):
 
 
 def schematic(ax):
-    """A hub reaches anchors by chance: it changes 12 of 20 genes, 3 of which happen to be anchors."""
-    yr, yg, yt = 118, 86, 58
-    genes = [node(ax, x, yg, R_GENE, ps.NAVY) if i in ANCHORS else node(ax, x, yg, R_GENE, "white", ps.GREY)
+    """A1: knockdowns that change coloc genes are their regulators; one broad knockdown changes 7 of
+    10 genes, 2 of them coloc genes (navy edges). A2: the targets of each coloc gene. Legend below."""
+    lab = dict(va="center", linespacing=1.05)
+    # A1 - regulators
+    ax.text(2, 156, "regulators = knockdowns that\nchange a coloc gene", **lab)
+    yk, yg = 131, 105
+    genes = [node(ax, x, yg, R_GENE, ps.NAVY) if i in COLOC else node(ax, x, yg, R_GENE, "white", ps.GREY)
              for i, x in enumerate(GENE_X)]
-    for a, xs in TARGETS.items():                     # downstream targets: small, grey, thin edges
-        for x in xs:
-            edge(ax, genes[a], node(ax, x, yt, R_TGT, ps.GREY))
-    for x, hits in REGS:
-        r = node(ax, x, yr, R_REG, ps.TEXT)
+    for x, hits in KD:
+        k = node(ax, x, yk, R_REG, ps.TEAL)
         for g in hits:
-            edge(ax, r, genes[g])
-    hub = node(ax, 78, yr, 1.3 * R_REG, ps.TEXT)
-    for g in HUB_TO:
-        edge(ax, hub, genes[g], color=ps.NAVY if g in ANCHORS else ps.GREY,
-             lw=LW_ANCHOR if g in ANCHORS else LW_EDGE)
-    ax.text(8, 132, "regulators", va="center")
-    ax.text(84, 131, "broad-effect\nknockdown", va="center", linespacing=1.05)
-    ax.text(2, yt, "targets", va="center")
-    edge(ax, (5, 42, 0), (19, 42, 0))
-    ax.text(22, 42, "effect of knockdown\n(direct or indirect)", va="center", linespacing=1.05)
-    node(ax, 12, 26, R_GENE, ps.NAVY)
-    ax.text(18, 26, "colocalised (anchor) genes", va="center")
-    node(ax, 12, 13, R_GENE, "white", ps.GREY)
-    ax.text(18, 13, "other genes", va="center")
+            edge(ax, k, genes[g])
+    b = node(ax, BROAD_X, yk, 1.3 * R_REG, ps.TEAL)
+    for g in BROAD_TO:
+        edge(ax, b, genes[g], color=ps.NAVY if g in COLOC else ps.GREY, lw=LW_ANCHOR if g in COLOC else LW_EDGE)
+    ax.text(BROAD_X, 141, "broad knockdown", ha="center", va="center")
+    # A2 - targets
+    ax.text(2, 84, "targets = genes that change when a\ncoloc gene is knocked down", **lab)
+    for xc, xs in A2_TARGETS.items():
+        c = node(ax, xc, 66, R_GENE, ps.NAVY)
+        for x in xs:
+            edge(ax, c, node(ax, x, 44, R_TGT, ps.GREY))
+    # legend
+    for x, args, t in [(5, (R_GENE, ps.NAVY), "coloc gene"), (60, (R_GENE, "white", ps.GREY), "other gene"),
+                       (115, (R_TGT, ps.GREY), "target")]:
+        node(ax, x, 28, *args)
+        ax.text(x + 5, 28, t, va="center")
+    node(ax, 5, 17, R_REG, ps.TEAL)
+    ax.text(10, 17, "knockdown (regulator)", va="center")
+    edge(ax, (1, 6, 0), (14, 6, 0))
+    ax.text(17, 6, "effect of knockdown (direct or indirect)", va="center")
 
 
 # ------------------------------------------------------------ A2 data
+def coloc_genes(num):
+    """Coloc genes (S-LDSC H4 gene sets; identical in all conditions): union over traits, for the Introduction."""
+    d = ps.diseases()
+    sets = {(st, c): {x.strip() for x in open(ps.LDSC / "gene_sets" / f"{st}_{c}_H4_genes.txt") if x.strip()}
+            for st in d.index for c in ps.CONDS}
+    assert all(sets[(st, "Rest")] == sets[(st, c)] for st in d.index for c in ps.CONDS)
+    src = ps.rel(ps.LDSC / "gene_sets") + "/<study>_<cond>_H4_genes.txt"
+    for lab, keep in [(f"all {len(d)} traits", d.index),
+                      (f"{(d.group == 'IMD').sum()} IMDs only", d.index[d.group == "IMD"])]:
+        num.add(f"coloc genes, union over {lab}", len(set().union(*(sets[(st, 'Rest')] for st in keep))), src,
+                "Ensembl IDs", "distinct genes over traits; same in Rest / 8 h / 48 h")
+
+
 def population():
     p = pd.read_csv(SUPPL, usecols=["culture_condition", "target_contrast", "target_contrast_gene_name",
                                     "n_cells_target", "n_total_de_genes", "ontarget_significant"])
@@ -122,6 +143,7 @@ def main():
                              f"only pipeline {sorted(sym.get(g, g) for g in ref - mine)}")
             cut[(pct, c)] = np.quantile(n[cond == c], q)
     src = ps.rel(SUPPL)
+    coloc_genes(num)
     num.add("hub sets vs pipeline hub list", "identical at 1% and 5%; " + "; ".join(diffs), ps.rel(HUBS),
             "cis_ensg", "hub_mask on the local supplementary table vs results/hub_lists (pipeline, from the h5ad); "
             "same differences as figures/hub_exclusion/data/ov_hub_crosscheck.csv")
@@ -148,7 +170,7 @@ def main():
     ax.axis("off")
     schematic(ax)
 
-    a2 = fig.add_axes([0.66, 0.20, 0.32, 0.60])
+    a2 = fig.add_axes([0.68, 0.18, 0.30, 0.66])
     for c in ps.CONDS:
         k = np.sort(n[cond == c])
         share = 100 * (1 - np.arange(len(k)) / len(k))     # % of knockdowns with >= k genes changed
@@ -168,14 +190,14 @@ def main():
     a2.set_yticks([0.01, 1, 100], ["0.01", "1", "100"])
     a2.minorticks_off()
     a2.set_xlabel("Genes changed, k")
-    fig.text(0.62, 0.95, "Knockdowns changing\n≥ k genes (%)", va="top", linespacing=1.1)
+    fig.text(0.64, 0.985, "Knockdowns changing\n≥ k genes (%)", va="top", linespacing=1.1)
     ps.save(fig, "panel_A")
 
     nk = " / ".join(f"{(cond == c).sum():,}" for c in ps.CONDS)
     caption = (
-        "A knockdown that changes thousands of genes is a regulator of almost any gene set, so its link to "
-        "colocalised genes says little about any single disease; right, share of knockdowns changing at least k "
-        f"genes, with the top 10, 5 and 1% marked (n = {nk} knockdowns at Rest / 8 h / 48 h).")
+        "A knockdown that changes thousands of genes regulates coloc genes of many diseases at once: real "
+        "regulation, but not specific to any one disease. Right: share of knockdowns changing at least k genes; "
+        f"top 10, 5 and 1% marked (n = {nk} knockdowns, Rest / 8 h / 48 h).")
     return num.rows, caption
 
 

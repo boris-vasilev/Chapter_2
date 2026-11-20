@@ -107,7 +107,7 @@ def main():
     ax.set_axisbelow(True)
     fig.text(0.02, 0.78, "Median Jaccard between traits' regulator sets", ha="left", va="bottom")
     handles = [Line2D([], [], marker="o", ms=13, mew=0, ls="", color=ps.TEXT, label="observed"),
-               Patch(color=ps.GREY, alpha=0.5, label="matched random anchors (200 draws)")]
+               Patch(color=ps.GREY, alpha=0.5, label="matched random genes (200 draws)")]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2,
                handletextpad=0.3, columnspacing=1.5)
     plotted = s.reset_index()[["pair_class", "condition", "n_pairs", "observed_median", "pseudo_median",
@@ -117,7 +117,7 @@ def main():
     caption = (
         "Immune-mediated traits share more regulators with each other than their matched random genes do "
         "(no draw reaches the observed overlap), whereas overlap involving control traits is mostly reproduced. "
-        f"Point, observed median Jaccard over pairs; grey, median (line) and 2.5–97.5% of {pj.N} pseudo-anchor "
+        f"Point, observed median Jaccard over pairs; grey, median (line) and 2.5–97.5% of {pj.N} random-gene "
         f"draws, pairing trait i's draw k with trait j's draw k+1. n = {npairs['IMD–IMD']} IMD–IMD, "
         f"{npairs['IMD–control']} IMD–control and {npairs['control–control']} control–control pairs "
         f"(same-study pairs excluded, as in panel G).")

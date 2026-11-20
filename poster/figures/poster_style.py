@@ -39,7 +39,7 @@ def rel(path):
 # ---------------------------------------------------------------- style
 MM = 1 / 25.4
 WIDTH_MM = 255
-HEIGHT_MM = {"A": 140, "B": 190, "C": 190, "D": 140, "D2": 110, "G": 150,
+HEIGHT_MM = {"A": 165, "B": 190, "C": 190, "D": 140, "D2": 110, "G": 150,
              "F": 140}  # F: chapter use only (out/chapter/), not in the poster build
 MIN_PT = 24
 
@@ -48,7 +48,7 @@ NAVY = "#2E2D62"
 GREY = "#9B9B9B"
 IMD = "#1E5DF8"
 CONTROL = "#FF9D1B"
-TEAL = "#00A788"  # reserved third colour; not used
+TEAL = "#00A788"  # knockdowns in the panel A schematic
 GROUP_COLOR = {"IMD": IMD, "control": CONTROL}
 GROUP_LABEL = {"IMD": "Immune-mediated", "control": "Non-IMD control"}
 
