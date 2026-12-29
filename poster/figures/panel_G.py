@@ -9,10 +9,10 @@ after removing hubs (coloured) or the same number of random knockdowns
 Bottom: median regulator-set tau* over traits from the S-LDSC refits with hubs
 removed, IMD vs non-IMD control. There is no random-removal refit.
 
-Inputs (figures/hub_exclusion/data/):
-  ov_1b_summary.csv  (vis/hub_exclusion/ov_01_overlap.py)
+Inputs (figures/ch2/data/hub_exclusion/):
+  ov_1b_summary.csv  (vis/hub_exclusion/02_overlap.py)
   ov_1c_summary.csv  (same; median regulator-set size, caption only)
-  h2b_summary.csv    (vis/hub_exclusion/04_fig_h2_heritability.py)
+  h2b_summary.csv    (vis/hub_exclusion/fig_heritability.py)
 Hub counts: results/hub_lists/hub_lists/hubs_0.90-0.95-0.99.csv (pipeline hub list).
 """
 
@@ -35,7 +35,7 @@ def main():
     num = ps.Numbers("G")
     ov = pd.read_csv(ps.HX / "ov_1b_summary.csv")
     size = pd.read_csv(ps.HX / "ov_1c_summary.csv").set_index(["pct_removed", "condition"])
-    t = pd.read_csv(ps.HX / "h2b_summary.csv").query("set_type == 'Regulators' and condition != 'all'")
+    t = pd.read_csv(ps.HX / "h2b_summary.csv").query("condition != 'all'")
     t["group"] = t.group.map({"IMD": "IMD", "non-IMD": "control"})
     hubs = pd.read_csv(HUBS)
     so, sc, st = (ps.rel(ps.HX / f) for f in ("ov_1b_summary.csv", "ov_1c_summary.csv", "h2b_summary.csv"))

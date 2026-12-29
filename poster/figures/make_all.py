@@ -74,15 +74,14 @@ def main():
                for r in numbers if r["panel"] == p]
         md.append("")
     md += ["## Notes", "",
-           "- **IMD–IMD pairs: 61.** Panel G uses `figures/hub_exclusion/data/ov_1b_summary.csv`, which "
+           "- **IMD–IMD pairs: 61.** Panel G uses `figures/ch2/data/hub_exclusion/ov_1b_summary.csv`, which "
            "excludes every pair of GWAS from the same study (`vis/hub_exclusion/ov_common.py` `SAME_STUDY`): "
            "IBD–CD, IBD–UC, CD–UC (de Lange 2017), COA–AOA (Ferreira 2019) and RA-EAS–RA-EUR (Ishigaki 2022). "
-           "12 IMDs give 66 pairs; 66 − 5 = 61. Other hub-exclusion tables built with "
-           "`vis/hub_exclusion/hxcommon.py` `RELATED` do not treat CD–UC as related and so have 62.",
+           "12 IMDs give 66 pairs; 66 − 5 = 61.",
            "- **Broad knockdowns (\"hubs\" in file names).** Ranked per condition by `n_total_de_genes` (all DEGs of the knockdown, before the "
            "|logFC| ≥ 0.5 edge filter); labelled 'number of genes changed'. Hub counts in G come from the pipeline "
            "list `results/hub_lists/hub_lists/hubs_0.90-0.95-0.99.csv`. "
-           "`figures/hub_exclusion/data/hub_regulators.csv` has one extra hub at 10% in Rest (B4GALT7) and 48 h "
+           "The older `hub_regulators.csv` (no longer built) had one extra hub at 10% in Rest (B4GALT7) and 48 h "
            "(NSUN6); neither has an edge in the deg0 network, so no gene set changes.",
            "- **Panel A2 population.** `data/DE_stats.suppl_table.csv` (on-target significant, ≥ 50 cells) is the "
            "local copy of the pipeline's knockdown table (the h5ad is on the cluster). Its hub sets equal the "

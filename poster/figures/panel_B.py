@@ -6,7 +6,7 @@ and tau* side by side; one point per culture condition (marker shape) with its
 Filled = BH FDR < 0.05 (chapter rule: BH within regulator + target sets,
 enrichment two-sided, tau* one-sided). Target sets: chapter only.
 
-Input: HL = figures/deg0/data/heritability/heritability_long.csv, built by
+Input: HL = figures/ch2/data/heritability_long.csv, built by
 vis/heritability/01_collect_results.py from results/ldsc/<deg0>/ldsc_results.
 tau* = tau * sd(annotation) * M / h2g is computed there; this script only
 reads it. Enrichment is checked against the raw .results files.

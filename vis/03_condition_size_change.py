@@ -9,13 +9,13 @@ Rest, so diseases with very different anchor counts are comparable.
 Per annotation, diseases with an empty set in any condition are excluded
 (their fold change is undefined); the panel titles give n and the excluded
 diseases. Friedman / Wilcoxon results are not drawn on the figure; they are
-written to supp_set_size_by_condition_tests.csv with a note that the
+written to data/set_size_by_condition_tests.csv with a note that the
 diseases are not independent observations.
+
+Writes supp/set_size_by_condition.pdf.
 """
 
-import argparse
 import textwrap
-from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -23,10 +23,9 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from scipy.stats import friedmanchisquare, wilcoxon
 
-from common import (ANNOT_LABEL, COND_LABEL, CONDS, GROUP_COLORS,
-                    GROUP_LABEL, GROUP_LINESTYLE, GROUPS, load_diseases,
-                    load_gene_sets, name, plain_log_axis, save, size_table,
-                    add_variant_args, resolve_variant)
+from common import (ANNOT_LABEL, COND_LABEL, CONDS, GROUP_COLORS, GROUP_LABEL,
+                    GROUP_LINESTYLE, GROUPS, SUPP, load_diseases, load_gene_sets, name,
+                    plain_log_axis, save, size_table, write_csv)
 
 ANNOTS = ["regulators_H4", "targets_H4"]
 TEST_NOTE = "diseases not independent (shared anchors, duplicated traits)"
@@ -43,12 +42,8 @@ def condition_tests(wide):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    add_variant_args(ap)
-    args = resolve_variant(ap.parse_args())
-
     diseases = load_diseases()
-    sizes = size_table(load_gene_sets(args.gene_sets_dir), diseases)
+    sizes = size_table(load_gene_sets(), diseases)
     x = np.arange(len(CONDS))
 
     fig, axes = plt.subplots(2, 2, figsize=(9, 7.5), sharex=True)
@@ -98,11 +93,11 @@ def main():
     if notes:
         fig.text(0.01, -0.01, "\n".join(textwrap.fill(t, 110) for t in notes),
                  va="top", fontsize=8.5, color="#52514e")
-    save(fig, "supp_set_size_by_condition", args.out_dir)
+    save(fig, SUPP / "set_size_by_condition")
 
     stats = pd.DataFrame(stats)
     print(stats.to_string(index=False))
-    stats.to_csv(Path(args.out_dir) / "supp_set_size_by_condition_tests.csv", index=False)
+    write_csv(stats, "set_size_by_condition_tests.csv")
 
 
 if __name__ == "__main__":

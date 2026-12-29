@@ -1,20 +1,18 @@
 """Shared paths, disease metadata, palette, axis formatting and loaders for
 the chapter 2 figures.
 
-The analysis design is one setting, VARIANT: the folder name under
-results/ldsc/ (env var CH2_VARIANT; default the deg75 design). Gene sets are
-read from ``LDSC_DIR/gene_sets`` with the pipeline's
+The chapter uses one design, DEG0 (no minimum DEG count per knockdown): gene
+sets are read from ``LDSC_DIR/gene_sets`` with the pipeline's
 ``{study}_{condition}_{annot}.txt`` naming and S-LDSC output from
 ``LDSC_DIR/ldsc_results``; disease display names and the IMD / non-IMD split
 come from ``diseases.csv`` next to this file.
 
-    CH2_VARIANT=deg0_cells50_... uv run 00_build_all.py
-
-Scripts write to ``build/<VARIANT>/`` (staging); ``00_build_all.py`` copies the
-chapter outputs from there into ``FIG_DIR`` under their figure numbers.
+Every script writes straight into OUT (figures/ch2/), laid out as the
+report's figures/ch2/ folder: MAIN and SUPP for the figures and tables the
+report includes, DATA_OUT for the tables behind them. 00_build_all.py runs
+everything in order.
 """
 
-import os
 import re
 from pathlib import Path
 
@@ -28,26 +26,24 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
-# Design folder names under results/ldsc/. VARIANT is the one in use; the
-# design-comparison scripts (vis/permutation/*deg_filter*) read both.
-DESIGNS = {"deg0": "deg0_cells50_ot1_p0.05_z2.0_lfc0.5_h40.8_k1-1_w10000_snp1000",
-           "deg75": "deg75_cells50_ot1_p0.05_z2.0_lfc0.5_h40.8_k1-1_w10000_snp1000"}
-VARIANT = os.environ.get("CH2_VARIANT", DESIGNS["deg75"])
+# Design folder under results/ldsc/ (the pipeline's settings are in the name).
+DEG0 = "deg0_cells50_ot1_p0.05_z2.0_lfc0.5_h40.8_k1-1_w10000_snp1000"
+MIN_ABS_LOGFC = 0.5   # edge filter: the "lfc" field of DEG0
+MIN_SNPS = 1000       # S-LDSC drops smaller annotations: the "snp" field of DEG0
 
 
-def ldsc_dir(variant):
-    return RESULTS / "ldsc" / variant
+def ldsc_dir(design):
+    return RESULTS / "ldsc" / design
 
 
-def perm_dir(variant):
-    return RESULTS / "ldsc_permutation" / (variant + "_bins4-5_knn20_seed42")
+LDSC_DIR = ldsc_dir(DEG0)
+GENE_SETS_DIR = LDSC_DIR / "gene_sets"
+PERM_DIR = RESULTS / "ldsc_permutation" / (DEG0 + "_bins4-5_knn20_seed42")
+PSEUDO_DIR = RESULTS / "pseudo_anchor_sets" / DEG0   # matched pseudo-anchors, all traits
 
-
-LDSC_DIR = ldsc_dir(VARIANT)
-PERM_DIR = perm_dir(VARIANT)
 FIGURES = ROOT / "figures"
-FIG_DIR = FIGURES / VARIANT.split("_")[0]   # e.g. figures/deg0/
-BUILD_DIR = ROOT / "build" / VARIANT                  # staging, copied into FIG_DIR
+OUT = FIGURES / "ch2"
+MAIN, SUPP, DATA_OUT = OUT / "main", OUT / "supp", OUT / "data"
 
 CONDS = ["Rest", "Stim8hr", "Stim48hr"]
 COND_LABEL = {"Rest": "Rest", "Stim8hr": "Stim 8 h", "Stim48hr": "Stim 48 h"}
@@ -199,9 +195,9 @@ def read_gene_set(path):
         return {line.strip() for line in f if line.strip()}
 
 
-def load_gene_sets(gene_sets_dir=None):
+def load_gene_sets(gene_sets_dir=GENE_SETS_DIR):
     """dict[(study, cond, annot)] = set of Ensembl ids."""
-    gene_sets_dir = Path(gene_sets_dir or LDSC_DIR / "gene_sets")
+    gene_sets_dir = Path(gene_sets_dir)
     annot_re = "|".join(sorted(ANNOTS + [r"hubs(?:_q[0-9.]+)?"], key=len, reverse=True))
     pat = re.compile(rf"^(?P<study>.+)_(?P<cond>[^_]+)_(?P<annot>{annot_re})\.txt$")
     sets = {}
@@ -249,11 +245,11 @@ def load_coloc(coloc_path=None):
 # make_gene_sets_coloc.py, |logFC| >= min_abs_logfc and no self-edges.
 
 
-def load_edges(min_abs_logfc):
+def load_edges(min_abs_logfc=MIN_ABS_LOGFC):
     """Perturbation -> response edges exactly as the gene sets use them.
 
     Reads LDSC_DIR/DE_results.csv; ``min_abs_logfc`` mirrors
-    make_gene_sets_coloc.py --min-abs-logfc (the ``lfc`` field of VARIANT).
+    make_gene_sets_coloc.py --min-abs-logfc.
     """
     return (
         pl.read_csv(LDSC_DIR / "DE_results.csv",
@@ -265,37 +261,6 @@ def load_edges(min_abs_logfc):
     )
 
 
-# The |logFC| edge filter is the "lfc<x>" field of VARIANT (lfc0.5 matches
-# the old coloc_thr0.5 design: H4 > 0.8 and |logFC| >= 0.5).
-def variant_config():
-    m = re.search(r"(?:^|_)lfc(?P<lfc>[\d.]+)(?:_|$)", VARIANT)
-    if not m:
-        raise SystemExit(f"CH2_VARIANT={VARIANT!r} has no lfc<x> field")
-    return {
-        "gene_sets_dir": LDSC_DIR / "gene_sets",
-        "ldsc_dir": LDSC_DIR / "ldsc_results",
-        "min_abs_logfc": float(m.group("lfc")),
-        "out_dir": BUILD_DIR,
-    }
-
-
-def add_variant_args(ap):
-    ap.add_argument("--out-dir", default=None,
-                    help=f"Override the output directory (default: {BUILD_DIR}). "
-                         "The design itself is set with the CH2_VARIANT env var.")
-
-
-def resolve_variant(args):
-    """Fill args.gene_sets_dir / ldsc_dir / min_abs_logfc / out_dir in place."""
-    cfg = variant_config()
-    args.gene_sets_dir = cfg["gene_sets_dir"]
-    args.ldsc_dir = cfg["ldsc_dir"]
-    args.min_abs_logfc = cfg["min_abs_logfc"]
-    args.out_dir = Path(args.out_dir or cfg["out_dir"])
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    return args
-
-
 def universe(edges, cond):
     """(perturbations with >= 1 edge, genes with >= 1 incoming edge) in cond.
 
@@ -305,13 +270,6 @@ def universe(edges, cond):
     """
     e = edges.filter(pl.col("culture_condition") == cond)
     return set(e["cis_ensg"].unique()), set(e["trans_ensg"].unique())
-
-
-def gene_symbols(edges):
-    """Ensembl id -> symbol from both ends of the edge list."""
-    a = edges.select(pl.col("cis_ensg").alias("id"), pl.col("cis_gene").alias("sym"))
-    b = edges.select(pl.col("trans_ensg").alias("id"), pl.col("trans_gene").alias("sym"))
-    return dict(pl.concat([a, b]).unique("id").iter_rows())
 
 
 def shade_groups(ax, order, diseases, axis="y", label=True):
@@ -344,12 +302,22 @@ def color_ticklabels(labels, order, diseases):
         t.set_color(GROUP_COLORS[diseases.loc[s, "group"]])
 
 
-def save(fig, stem, out_dir=None, exact=False):
-    """Write PDF + PNG. ``exact`` keeps the figure size (no tight cropping)."""
-    out_dir = Path(out_dir or BUILD_DIR)
-    out_dir.mkdir(parents=True, exist_ok=True)
+def save(fig, path, exact=False):
+    """Write ``path`` (a PDF). ``exact`` keeps the figure size (no tight cropping)."""
+    path = Path(path).with_suffix(".pdf")
+    path.parent.mkdir(parents=True, exist_ok=True)
     with plt.rc_context({"savefig.bbox": "standard" if exact else "tight"}):
-        for ext in ("pdf", "png"):
-            fig.savefig(out_dir / f"{stem}.{ext}")
+        fig.savefig(path)
     plt.close(fig)
-    print(f"Wrote {out_dir / stem}.{{pdf,png}}")
+    print(f"Wrote {path}")
+
+
+def write_csv(df, name, **kw):
+    """Write a data table to DATA_OUT/<name> (pandas or polars)."""
+    path = DATA_OUT / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if hasattr(df, "write_csv"):
+        df.write_csv(path, **kw)
+    else:
+        df.to_csv(path, index=False, **kw)
+    return path

@@ -13,11 +13,9 @@ within anchors separately; sets with negative Prop._h2 never outlined.
 Rows are traits in the order and IMD / control blocks of Fig. 2.2D; columns
 are anchors, regulators, targets x Rest, 8 h, 48 h. Grey squares: empty set
 (light) or no estimate (with x: run failed, not run, or annotation dropped
-by the 1,000-SNP filter). Reads heritability_long.csv from
-01_collect_results.py.
+by the 1,000-SNP filter). Reads data/heritability_long.csv from
+01_collect_results.py; writes main/heritability/heritability_dot_plot.pdf.
 """
-
-import argparse
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -25,9 +23,9 @@ from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from hcommon import (EMPTY, FDR, FITTED, H_ANNOT_LABEL, H_ANNOTS, add_args,
-                     flagged_name, load_diseases, load_long, resolve)
-from common import (COND_SHORT, CONDS, PRINT_W, PT, axes_in, color_ticklabels,
+from hcommon import (EMPTY, FDR, FITTED, H_ANNOT_LABEL, H_ANNOTS, flagged_name,
+                     load_diseases, load_long)
+from common import (COND_SHORT, CONDS, MAIN, PRINT_W, PT, axes_in, color_ticklabels,
                     disease_order, panel_label, print_style, save, shade_groups)
 
 CMAP = plt.get_cmap("RdBu_r")
@@ -174,14 +172,11 @@ def draw_figure(long, diseases):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    add_args(ap)
-    args = resolve(ap.parse_args())
-    long = load_long(args.long)
+    long = load_long()
     diseases = with_ld_flag(load_diseases(), long)
     with print_style():
         fig = draw_figure(long, diseases)
-    save(fig, "fig_4_heritability", args.out_dir, exact=True)
+    save(fig, MAIN / "heritability" / "heritability_dot_plot", exact=True)
 
 
 if __name__ == "__main__":

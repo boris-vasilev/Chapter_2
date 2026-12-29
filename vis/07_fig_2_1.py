@@ -9,6 +9,9 @@
      asterisk on disease names is explained in the caption, not the figure.
   C. Jaccard overlap of anchor sets between diseases (04_jaccard_heatmaps),
      rows named and numbered, columns numbered.
+
+Writes main/overview.pdf, data/anchor_coverage.csv (B) and
+data/jaccard_anchors_observed.csv (C).
 """
 
 import argparse
@@ -16,11 +19,11 @@ import importlib
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.patches import FancyBboxPatch
 
-from common import (HERE, PRINT_W, PT, add_variant_args, axes_in,
-                    load_diseases, load_edges, load_gene_sets, panel_label,
-                    print_style, resolve_variant, save)
+from common import (HERE, MAIN, PRINT_W, PT, axes_in, load_diseases, load_edges,
+                    load_gene_sets, panel_label, print_style, save, write_csv)
 
 coverage = importlib.import_module("06_anchor_coverage")
 jaccard = importlib.import_module("04_jaccard_heatmaps")
@@ -79,8 +82,9 @@ def draw_figure(img, sets, edges, diseases):
     facet_w, gap, x0 = 1.42, 0.1, 1.68
     axes_b = [axes_in(fig, x0 + k * (facet_w + gap), b_y, facet_w, side)
               for k in range(3)]
-    *_, handles = coverage.draw_anchor_coverage(axes_b, sets, edges, diseases,
-                                                label_groups=False)
+    cls, *_, handles = coverage.draw_anchor_coverage(axes_b, sets, edges, diseases,
+                                                     label_groups=False)
+    write_csv(cls, "anchor_coverage.csv")
     for ax in axes_b:
         ax.set_xlabel("Anchors")
     fig.legend(handles=handles, loc="upper left", ncol=2,
@@ -93,6 +97,10 @@ def draw_figure(img, sets, edges, diseases):
     ax_c = axes_in(fig, cx, c_y, side, side)
     cax = axes_in(fig, cx + side + 0.12, c_y, 0.08, side)
     jaccard.draw_anchor_jaccard_print(ax_c, cax, sets, diseases)
+    studies = [s for s in diseases.index if (s, "Rest", "H4_genes") in sets]
+    m, o = jaccard.anchor_jaccard(sets, studies)
+    jaccard.write_matrix(m[np.ix_(o, o)], [studies[i] for i in o], diseases,
+                         "jaccard_anchors_observed.csv")
     fig.legend(handles=jaccard.group_handles(short=True), loc="center left",
                bbox_to_anchor=((cx + side + 0.72) / W, (c_y + side / 2) / H),
                borderaxespad=0, handlelength=1.2)
@@ -105,17 +113,16 @@ def main():
     ap.add_argument("--schematic", default=str(DEFAULT_SCHEMATIC),
                     help="Raster image for panel A (PNG/JPG), or 'none' for the "
                          "placeholder. Default: assets/ch2_schematic.png.")
-    add_variant_args(ap)
-    args = resolve_variant(ap.parse_args())
+    args = ap.parse_args()
 
     diseases = load_diseases()
-    sets = load_gene_sets(args.gene_sets_dir)
-    edges = load_edges(min_abs_logfc=args.min_abs_logfc)
+    sets = load_gene_sets()
+    edges = load_edges()
     img = load_schematic(args.schematic)
 
     with print_style():
         fig = draw_figure(img, sets, edges, diseases)
-    save(fig, "fig_2_1_overview", args.out_dir, exact=True)
+    save(fig, MAIN / "overview", exact=True)
 
 
 if __name__ == "__main__":

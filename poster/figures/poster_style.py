@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DEG0 = "deg0_cells50_ot1_p0.05_z2.0_lfc0.5_h40.8_k1-1_w10000_snp1000"
 LDSC = ROOT / "results" / "ldsc" / DEG0
 PERM = ROOT / "results" / "ldsc_permutation" / f"{DEG0}_bins4-5_knn20_seed42"
-HL = ROOT / "figures" / "deg0" / "data" / "heritability" / "heritability_long.csv"
-HX = ROOT / "figures" / "hub_exclusion" / "data"
+HL = ROOT / "figures" / "ch2" / "data" / "heritability_long.csv"
+HX = ROOT / "figures" / "ch2" / "data" / "hub_exclusion"
 DIS = ROOT / "vis" / "diseases.csv"
 EXPR = ROOT / "data" / "screen_expression.tsv"
 OUT = Path(__file__).resolve().parent / "out"
@@ -39,7 +39,7 @@ def rel(path):
 # ---------------------------------------------------------------- style
 MM = 1 / 25.4
 WIDTH_MM = 255
-HEIGHT_MM = {"A": 165, "B": 190, "C": 190, "D": 140, "D2": 110, "G": 150,
+HEIGHT_MM = {"A": 140, "B": 190, "C": 190, "D": 140, "D2": 110, "G": 150,
              "F": 140}  # F: chapter use only (out/chapter/), not in the poster build
 MIN_PT = 24
 

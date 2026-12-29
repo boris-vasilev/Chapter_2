@@ -1,0 +1,38 @@
+\begin{table}[tbp]
+\centering
+\vspace{4pt}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l r r r r@{}}
+\toprule
+Disease & Ancestry & Cases & Controls & CD4$^+$ eQTL & Coloc \\
+ & & & & studies & genes \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Immune-mediated diseases}} \\
+Autoimmune thyroid disease & EUR & 30,234 & 725,172 & 7 & 63 \\
+Crohn's disease & EUR & 12,194 & 28,072 & 7 & 28 \\
+Childhood-onset asthma & EUR & 13,962 & 300,671 & 7 & 27 \\
+Type 1 diabetes & Multi & 22,153 & 37,374 & 7 & 26 \\
+Rheumatoid arthritis (EUR) & EUR & 22,350 & 74,823 & 7 & 25 \\
+Inflammatory bowel disease & EUR & 25,042 & 34,915 & 5 & 24 \\
+Adult-onset asthma & EUR & 26,582 & 300,671 & 5 & 23 \\
+Atopic dermatitis & EUR & 60,653 & 804,329 & 7 & 18 \\
+Rheumatoid arthritis (EAS) & EAS & 11,025 & 162,608 & 7 & 16 \\
+Asthma (EAS) & EAS & 13,015 & 162,933 & 6 & 9 \\
+Ulcerative colitis & EUR & 12,366 & 33,609 & 6 & 9 \\
+Systemic lupus erythematosus & EUR & 5,201 & 9,066 & 5 & 7 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Non-IMD controls}} \\
+Type 2 diabetes & Multi & 62,892 & 596,424 & 5 & 21 \\
+Myocardial infarction & Multi & 35,909 & 587,120 & 5 & 20 \\
+Schizophrenia & EUR & 40,675 & 64,643 & 5 & 17 \\
+Osteoarthritis & Multi & 133,506 & 335,938 & 5 & 5 \\
+Alzheimer's disease (proxy) & EUR & 71,880 & 383,378 & 2 & 3 \\
+Ischaemic stroke & Multi & 34,593 & 624,214 & 2 & 3 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+% {\footnotesize\raggedright Traits from the same GWAS share samples: Crohn's disease, Inflammatory bowel disease, Ulcerative colitis (\cite{delange2017}); Childhood-onset asthma, Adult-onset asthma (\cite{ferreira2019}); Rheumatoid arthritis (EUR), Rheumatoid arthritis (EAS) (\cite{ishigaki2022}).\par}
+\caption[GWAS traits and colocalised genes]{\textbf{GWAS traits and colocalised genes from \citealt{reales_design_2026}.} For each disease: ancestry, numbers of cases and controls, the number of CD4$^+$ T-cell eQTL studies in which the GWAS signal colocalised with an eQTL (PP.H4 $>$ 0.8), and the number of colocalised genes (anchors) across those studies. Immune-mediated diseases are listed first, then non-IMD controls, each by number of colocalised genes.}
+\label{tab:traits}
+\end{table}

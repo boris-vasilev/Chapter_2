@@ -27,13 +27,11 @@ D and E on the second row, sharing the disease labels, with a wide gap
 between them. One condition legend at the top serves all panels; the
 legend for D's reference marks sits inside panel D.
 Edges come from common.load_edges(), the exact gene-set edge definition.
-Also writes the data behind each panel: degrees.csv (A, B),
-genome_coverage.csv (C), set_sizes.csv (D), largest_anchor_share.csv (E) and
-overview_numbers.csv (numbers quoted in the text).
+Writes main/graph_and_sets.pdf and the data behind each panel: degrees.csv
+(A, B), genome_coverage.csv (C), set_sizes.csv (D), largest_anchor_share.csv
+(E) and overview_numbers.csv (per-condition summaries for the text). Needs
+data/heritability_long.csv (heritability/01_collect_results.py) for C.
 """
-
-import argparse
-from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -43,11 +41,11 @@ from matplotlib.lines import Line2D
 
 from common import (ANNOT_COLORS, ANNOT_LABEL, ANNOTS, COND_COLORS,
                     COND_LABEL, COND_SHORT, CONDS, GROUP_COLORS,
-                    GROUP_LABEL, GROUPS, H4_THRESHOLD, PRINT_W, PT, axes_in,
-                    color_ticklabels, disease_order, load_coloc, load_diseases,
-                    load_edges, load_gene_sets, name, panel_label,
-                    plain_log_axis, plain_log10_ticks, print_style, save, shade_groups,
-                    size_table, universe, add_variant_args, resolve_variant)
+                    DATA_OUT, GROUPS, H4_THRESHOLD, MAIN, PRINT_W, PT,
+                    axes_in, color_ticklabels, disease_order, load_coloc, load_diseases,
+                    load_edges, load_gene_sets, name, panel_label, plain_log_axis,
+                    plain_log10_ticks, print_style, save, shade_groups, size_table,
+                    universe, write_csv)
 
 N_HUB_LABELS = 3
 ANCHOR_COLOR = "#d62728"  # anchor points on the degree CCDFs (A, B)
@@ -93,7 +91,9 @@ def ccdf(ax, deg, name_col, xlabel, anchor_deg=None, zero_label=None):
     ax.set_xlabel(xlabel)
     ax.set_ylabel("P(degree ≥ k)")
     ax.grid(which="major")
-    top = deg.sort_values("degree", ascending=False).drop_duplicates(name_col)
+    # ties broken by gene name so the labels do not depend on row order
+    top = (deg.sort_values(["degree", name_col], ascending=[False, True], kind="stable")
+           .drop_duplicates(name_col))
     n = deg.groupby("culture_condition").size()
     for rank, (_, r) in enumerate(top.head(N_HUB_LABELS).iterrows()):
         # Point on its own condition's curve; labels in a fixed stack with
@@ -114,7 +114,7 @@ def read_coverage(long_csv, diseases):
     ldsc wrote the single surviving set as an unnamed "L2_1" category
     (osteoarthritis regulators, Alzheimer's proxy 48 h targets).
     """
-    if not Path(long_csv).exists():
+    if not long_csv.exists():
         raise SystemExit(f"{long_csv} not found; run heritability/01_collect_results.py first")
     df = pd.read_csv(long_csv)
     df = df[(df.status == "fitted") & df.study.isin(diseases.index) & df.annot.isin(ANNOTS)]
@@ -230,18 +230,6 @@ def anchor_degrees(edges, anchor_ids):
     return pd.DataFrame(rows)
 
 
-def anchor_percentiles(anchor_deg, deg, col):
-    """Percentile of each anchor with degree > 0 within all genes' degree
-    distribution (the CCDF's genes, degree >= 1; ties count half)."""
-    out = {}
-    for cond in CONDS:
-        d = np.sort(deg.loc[deg.culture_condition == cond, "degree"].values)
-        a = anchor_deg.loc[(anchor_deg.culture_condition == cond) & (anchor_deg[col] > 0), col].values
-        lo, hi = np.searchsorted(d, a, "left"), np.searchsorted(d, a, "right")
-        out[cond] = 100 * (lo + hi) / 2 / len(d)
-    return out
-
-
 def draw_figure(order, diseases, wide, anchors, reg_universe, out_deg, in_deg,
                 cov, share, anchor_deg=None):
     W, H = PRINT_W, FIG_H
@@ -347,50 +335,42 @@ def draw_figure(order, diseases, wide, anchors, reg_universe, out_deg, in_deg,
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    add_variant_args(ap)
-    args = resolve_variant(ap.parse_args())
-    out_dir = Path(args.out_dir)
-
     diseases = load_diseases()
-    edges = load_edges(args.min_abs_logfc)
+    edges = load_edges()
     out_deg = degrees(edges, "cis_gene", "trans_ensg")
     in_deg = degrees(edges, "trans_gene", "cis_ensg")
     reg_universe = {c: len(universe(edges, c)[0]) for c in CONDS}
     pd.concat([out_deg.rename(columns={"cis_gene": "gene"}).assign(direction="out"),
                in_deg.rename(columns={"trans_gene": "gene"}).assign(direction="in")]
-              )[["direction", "culture_condition", "gene", "degree"]].to_csv(
-        out_dir / "degrees.csv", index=False)
+              )[["direction", "culture_condition", "gene", "degree"]].pipe(
+        write_csv, "degrees.csv")
 
-    sets = load_gene_sets(args.gene_sets_dir)
+    sets = load_gene_sets()
     sizes = size_table(sets, diseases)
-    sizes.sort_values(["study", "condition", "annot"]).to_csv(
-        out_dir / "set_sizes.csv", index=False)
+    write_csv(sizes.sort_values(["study", "condition", "annot"]), "set_sizes.csv")
     wide = sizes.pivot_table(index=["study", "condition"], columns="annot",
                              values="n_genes", fill_value=0)
     anchors = wide.xs("Rest", level="condition")["H4_genes"]
     order = disease_order(diseases, anchors)[::-1]
-    cov = read_coverage(args.out_dir / "heritability" / "heritability_long.csv", diseases)
-    cov.to_csv(out_dir / "genome_coverage.csv", index=False)
+    cov = read_coverage(DATA_OUT / "heritability_long.csv", diseases)
+    write_csv(cov, "genome_coverage.csv")
 
     # Anchor symbols from coloc_dat (anchors need not appear in the edge
     # list); gn2 always holds the symbol, Gene_name is sometimes the ENSG.
     symbols = dict(load_coloc().filter(pl.col("H4") > H4_THRESHOLD)
                    .select("Gene_id", "gn2").unique("Gene_id").iter_rows())
     share = largest_anchor_share(edges, sets, diseases, symbols)
-    share.to_csv(out_dir / "largest_anchor_share.csv", index=False)
+    write_csv(share, "largest_anchor_share.csv")
 
     # Anchors: union of H4 genes over all traits (the design's gene sets).
     anchor_ids = set().union(*(g for (s, c, a), g in sets.items()
                                if a == "H4_genes" and s in diseases.index))
     anchor_deg = anchor_degrees(edges, anchor_ids)
-    pct_out = anchor_percentiles(anchor_deg, out_deg, "out_degree")
-    pct_in = anchor_percentiles(anchor_deg, in_deg, "in_degree")
 
     with print_style():
         fig = draw_figure(order, diseases, wide, anchors, reg_universe,
                           out_deg, in_deg, cov, share, anchor_deg)
-    save(fig, "perturbation_graph_and_sets", out_dir, exact=True)
+    save(fig, MAIN / "graph_and_sets", exact=True)
 
     # Numbers quoted in the text.
     rows = []
@@ -418,15 +398,9 @@ def main():
             "anchors_total": len(anchor_ids),
             "anchors_out_degree_gt0": int((ad_c.out_degree > 0).sum()),
             "anchors_in_degree_gt0": int((ad_c.in_degree > 0).sum()),
-            "anchor_out_degree_pctile_median": np.median(pct_out[cond]),
-            "anchor_out_degree_pctile_q25": np.percentile(pct_out[cond], 25),
-            "anchor_out_degree_pctile_q75": np.percentile(pct_out[cond], 75),
-            "anchor_in_degree_pctile_median": np.median(pct_in[cond]),
-            "anchor_in_degree_pctile_q25": np.percentile(pct_in[cond], 25),
-            "anchor_in_degree_pctile_q75": np.percentile(pct_in[cond], 75),
         })
     nums = pd.DataFrame(rows)
-    nums.to_csv(out_dir / "overview_numbers.csv", index=False)
+    write_csv(nums, "overview_numbers.csv")
     print(nums.round(2).T.to_string(header=False))
 
     empty = sizes[(sizes.n_genes == 0) & (sizes.annot != "H4_genes")]

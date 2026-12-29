@@ -5,8 +5,8 @@ for 200 property-matched pseudo-anchor sets per trait x condition, all
 knockdowns kept (pct_removed == 0). Point = median over the 200 draws,
 bar = 2.5-97.5% of draws.
 
-Input: figures/hub_exclusion/data/ov_2_trait.csv and ov_2_group.csv, written
-by vis/hub_exclusion/ov_03_recovery.py from the pseudo-anchor gene sets
+Input: figures/ch2/data/hub_exclusion/ov_2_trait.csv and ov_2_group.csv, written
+by vis/hub_exclusion/03_recovery.py from the pseudo-anchor gene sets
 (results/pseudo_anchor_sets/<deg0>/) and the deg0 edge table. Its checks
 (ov_2_checks.csv) must all pass: pseudo regulator files equal the
 re-expansion, and AITD / COA at rest equal the chapter's Fig. 5C draw by draw.
@@ -32,7 +32,7 @@ def main():
     num.add("traits x conditions plotted", len(t), src_t, "pct_removed == 0", "rows")
     num.add("traits per class", "; ".join(f"{g}: {n}" for g, n in t.groupby("group").study.nunique().items()),
             src_t, "study, group", "unique traits")
-    num.add("draws per trait x condition", 200, "vis/hub_exclusion/ov_03_recovery.py",
+    num.add("draws per trait x condition", 200, "vis/hub_exclusion/03_recovery.py",
             "N_PERM", "constant in the generating script (pseudo-anchor perm1..perm200)")
     num.add("real regulator set size, range", f"{t.n_real.min()}-{t.n_real.max()}", src_t, "n_real", "min-max")
     imd = grp[grp.group == "IMD"].set_index("condition").hub

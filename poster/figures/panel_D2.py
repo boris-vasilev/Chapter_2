@@ -9,7 +9,7 @@ Per draw, the median over pairs is taken; grey = median and 2.5-97.5% of
 those 200 per-draw medians. Coloured point = observed median over pairs.
 
 Input: out/checks/pseudo_jaccard_summary.csv (checks/pseudo_jaccard.py, from
-results/pseudo_anchor_sets/<deg0>/ and figures/hub_exclusion/data/ov_1a_pairs.csv).
+results/pseudo_anchor_sets/<deg0>/ and figures/ch2/data/hub_exclusion/ov_1a_pairs.csv).
 Verified here: observed medians equal ov_1a_pairs.csv, and the summary for
 IMD-IMD at Rest is recomputed draw by draw from the pseudo-anchor gene sets.
 """

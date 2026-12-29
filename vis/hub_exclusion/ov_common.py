@@ -1,4 +1,7 @@
-"""Shared setup for the hub-removal overlap analysis (ov_*.py scripts).
+"""Shared setup for the hub-exclusion analyses (every script in this folder).
+
+Outputs: main/hub_exclusion/ and supp/hub_exclusion/ figures, tables in
+data/hub_exclusion/ (MAIN_HX, SUPP_HX, DOUT).
 
 Hub lists: results/hub_lists/hub_lists/hubs_0.90-0.95-0.99.csv only, written on
 CSD3 by extract_de_results.py (hub_mask from nf_ldsc_pipeline/bin/hubs.py) from
@@ -11,35 +14,47 @@ Graph: the deg0 DE_results.csv. Removing a knockdown drops every row with
 that cis_ensg in that condition (it may still appear as a trans_ensg).
 Regulator sets follow make_gene_sets_coloc.py: |logFC| >= 0.5, no
 self-edges, >= 1 anchor hit, anchors = CD4 coloc PP.H4 > 0.8.
+
+Heritability (04_collect_heritability.py, fig_heritability.py): the S-LDSC runs of
+four designs, deg0 and the top 1, 5 and 10 % of knockdowns by out-degree
+removed per condition by the pipeline (VARIANTS: results/ldsc/hub0.9x_<deg0>).
 """
 
 import contextlib
 import io
-import os
 import sys
 from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(HERE.parent), str(ROOT / "nf_ldsc_pipeline" / "bin")]
-os.environ.setdefault("CH2_VARIANT", "deg0_cells50_ot1_p0.05_z2.0_lfc0.5_h40.8_k1-1_w10000_snp1000")
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / "heritability"),
+                str(ROOT / "nf_ldsc_pipeline" / "bin")]
 
 import numpy as np  # noqa: E402
 import polars as pl  # noqa: E402
 
 from hubs import hub_mask  # noqa: E402  (pipeline's hub definition)
-from common import CONDS, DATA, RESULTS, load_coloc, load_diseases  # noqa: E402,F401
+from common import (CONDS, DATA, DATA_OUT, DEG0, MAIN, PSEUDO_DIR, RESULTS, SUPP,  # noqa: E402,F401
+                    ldsc_dir, load_coloc, load_diseases)
 
-DEG0 = "deg0_cells50_ot1_p0.05_z2.0_lfc0.5_h40.8_k1-1_w10000_snp1000"
-DEG0_DIR = RESULTS / "ldsc" / DEG0
+DEG0_DIR = ldsc_dir(DEG0)
 HUBANNOT_CSV = RESULTS / "ldsc" / (DEG0 + "_hubannot0.95-0.975-0.99") / "hubs.csv"
 HUB090_DE = RESULTS / "ldsc" / ("hub0.90_" + DEG0) / "DE_results.csv"
 HUBS_CSV = RESULTS / "hub_lists" / "hub_lists" / "hubs_0.90-0.95-0.99.csv"
-PSEUDO_DIR = RESULTS / "pseudo_anchor_sets" / DEG0
 PERM_REF = RESULTS / "ldsc_permutation" / (DEG0 + "_bins4-5_knn20_seed42")
-OUT = ROOT / "figures" / "hub_exclusion"
-DOUT = OUT / "data"
+MAIN_HX, SUPP_HX, DOUT = MAIN / "hub_exclusion", SUPP / "hub_exclusion", DATA_OUT / "hub_exclusion"
+DOUT.mkdir(parents=True, exist_ok=True)
+
+# Heritability designs: (key, % of knockdowns removed, results/ldsc folder)
+VARIANTS = [("deg0", 0, DEG0), ("hub0.99", 1, "hub0.99_" + DEG0),
+            ("hub0.95", 5, "hub0.95_" + DEG0), ("hub0.90", 10, "hub0.90_" + DEG0)]
+VKEYS = [v for v, _, _ in VARIANTS]
+PCT = {v: p for v, p, _ in VARIANTS}
+FOLDER = {v: f for v, _, f in VARIANTS}
+# Ordinal ramp, light -> dark = more hubs excluded (validated: adjacent CVD dE >= 13).
+VCOLOR = dict(zip(VKEYS, ["#93c0ea", "#3f86cc", "#1d5ba0", "#0c2f5c"]))
+VLABEL = {v: f"{PCT[v]} %" for v in VKEYS}
 
 QUANTILES = {1: 0.99, 5: 0.95, 10: 0.90}       # % removed -> quantile
 PCTS = [0, 1, 5, 10]

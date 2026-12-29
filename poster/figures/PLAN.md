@@ -72,7 +72,7 @@ Path abbreviations:
 - **Definition used in the outputs** (`vis/permutation/pcommon.py:135-155`): recovery = |pseudo regulators ∩ real regulators| / |real regulators|, one value per draw.
 - **Option 1 (no recomputation, recommended):** `HX/ov_2_trait.csv`, rows `pct_removed == 0`. Columns `study`, `condition`, `group`, `n_real`, `hub_median`, `hub_q025`, `hub_q975` give the median and 2.5–97.5% range over 200 draws for all **18 traits × 3 conditions**. The group medians are in `HX/ov_2_group.csv`.
 - **Option 2 (full per-draw distribution):** set intersections over `PSEUDO/<study>/perm{1..200}/gene_sets/*_regulators_H4.txt` against the real sets in `LDSC/gene_sets/`. That is 10,800 files, a simple computation but not stored anywhere. `HX/ov_2_checks.csv` confirms that 0% recovery equals the chapter's Fig. 5C for AITD and COA (max |diff| = 0).
-- **Which pseudo-set directory?** `PSEUDO` was regenerated locally by `vis/hub_exclusion/ov_02_pseudo_sets.py`, which calls the pipeline's `make_permutation_gene_sets.py`. `results/pseudo_anchor_sets_csd3/…` is the cluster copy (same 18 × 3 × 200 draws, plus `permreal`). `ov_pseudo_reference_check.csv` shows a sample of 25 sets is identical.
+- **Which pseudo-set directory?** `PSEUDO` was regenerated locally by `vis/hub_exclusion/01_pseudo_sets.py`, which calls the pipeline's `make_permutation_gene_sets.py`. `results/pseudo_anchor_sets_csd3/…` is the cluster copy (same 18 × 3 × 200 draws, plus `permreal`). `ov_pseudo_reference_check.csv` shows a sample of 25 sets is identical.
 - **Layout:** rows = trait, three condition columns, median dot with 95%-of-draws bar, colour by class, n_real per trait printed at the right.
 - **Missing:** the "~69%" (see §3).
 

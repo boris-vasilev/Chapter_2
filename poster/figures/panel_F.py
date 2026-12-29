@@ -11,7 +11,7 @@ Inputs: results/ldsc/<deg0>/DE_results.csv (pipeline edge table) and
 data/screen_expression.tsv (median DESeq2 baseMean across contrasts per gene
 and condition; the permutation pipeline's BUILD_EXPRESSION output, also used
 for null-anchor matching). In-degrees are checked against
-figures/deg0/data/degrees.csv.
+figures/ch2/data/degrees.csv.
 """
 
 import numpy as np
@@ -39,7 +39,7 @@ def main():
     deg = in_degree()
     assert deg.merge(expr, on=["condition", "gene"]).shape[0] == len(deg), "changed gene missing from expression"
     df = expr.merge(deg, on=["condition", "gene"], how="left").fillna({"in_degree": 0})
-    ref = pd.read_csv(ps.ROOT / "figures/deg0/data/degrees.csv").query("direction == 'in'")
+    ref = pd.read_csv(ps.ROOT / "figures/ch2/data/degrees.csv").query("direction == 'in'")
     for c in ps.CONDS:
         a, b = df[(df.condition == c) & (df.in_degree > 0)].in_degree, ref[ref.culture_condition == c].degree
         assert len(a) == len(b) and a.median() == b.median() and a.max() == b.max()

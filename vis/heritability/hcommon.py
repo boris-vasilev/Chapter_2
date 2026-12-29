@@ -14,12 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from common import (BUILD_DIR, add_variant_args,  # noqa: E402,F401
-                    load_diseases, resolve_variant)
-# The design setting and every input / output root, shared with common.py
-# (single source: set CH2_VARIANT to switch design).
-from common import (FIG_DIR, LDSC_DIR, PERM_DIR, RESULTS, ROOT,  # noqa: E402,F401
-                    VARIANT)
+from common import DATA_OUT, MIN_SNPS, load_diseases  # noqa: E402,F401
 
 # Column order used on every heritability figure (brief: anchors, regulators,
 # targets). Colours are the chapter's ANNOT_COLORS.
@@ -27,7 +22,7 @@ H_ANNOTS = ["H4_genes", "regulators_H4", "targets_H4"]
 H_ANNOT_LABEL = {"H4_genes": "Anchors", "regulators_H4": "Regulators",
                  "targets_H4": "Targets"}
 FDR = 0.05
-LONG_CSV = "heritability_long.csv"
+LONG = DATA_OUT / "heritability_long.csv"   # written by 01_collect_results.py
 
 # Status of each trait x condition x annotation cell (01_collect_results.py).
 FITTED = "fitted"
@@ -45,28 +40,10 @@ def dropped_status(combine_txt, annot):
     (too few SNPs, or an older combine.txt with no gene count) is DROPPED."""
     m = re.search(rf"\[DROP\] {annot}: (\d+) SNPs, (\d+) genes",
                   combine_txt.read_text()) if combine_txt.exists() else None
-    min_snps = int(re.search(r"_snp(\d+)", VARIANT).group(1))
-    return DROPPED_GENES if m and int(m.group(1)) >= min_snps else DROPPED
+    return DROPPED_GENES if m and int(m.group(1)) >= MIN_SNPS else DROPPED
 
 
-def add_args(ap):
-    add_variant_args(ap)
-    ap.add_argument("--long", default=None,
-                    help=f"Tidy table from 01_collect_results.py (default: "
-                         f"<out-dir>/{LONG_CSV}).")
-
-
-def resolve(args):
-    """Variant paths as in common.resolve_variant, but staging in a
-    heritability/ subfolder of build/<VARIANT>/ unless --out-dir is given."""
-    if args.out_dir is None:
-        args.out_dir = str(BUILD_DIR / "heritability")
-    args = resolve_variant(args)
-    args.long = Path(args.long or args.out_dir / LONG_CSV)
-    return args
-
-
-def load_long(path):
+def load_long(path=LONG):
     df = pd.read_csv(path)
     df["log2_enrichment"] = np.log2(df["enrichment"].where(df["enrichment"] > 0))
     return df

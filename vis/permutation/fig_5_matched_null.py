@@ -10,7 +10,7 @@ matched-anchor null.
      pseudo-anchors at Rest (median, 95% range over the permutations in
      PERM_DIR; computed from their gene sets by pcommon.recovery).
 
-  uv run python permutation/fig_5_matched_null.py     (from vis/; CH2_VARIANT)
+Writes main/permutation/matched_null.pdf.
 """
 
 from __future__ import annotations
@@ -163,7 +163,7 @@ def main():
     panel_letter(axa[0], "A", x=-0.3, y=1.3)
     panel_letter(axc, "C", x=-0.45, y=1.3)
     fig.text(0.02, ax_enr.get_position().y1 + 0.01, "B", fontsize=9, fontweight="bold")
-    save(fig, "fig_5_matched_null")
+    save(fig, "matched_null")
 
 
 if __name__ == "__main__":

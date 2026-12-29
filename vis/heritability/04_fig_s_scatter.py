@@ -1,29 +1,21 @@
 #!/usr/bin/env python
-"""Supplementary scatter plots, one point per fitted gene set.
+"""Supplementary scatter, one point per fitted gene set: signed enrichment z
+against tau* z (supp/heritability/enrichment_vs_tau.pdf).
 
-  fig_s_enrichment_vs_coverage: log2 enrichment against % reference SNPs in
-      the annotation (log axis), colour = annotation, shape = IMD / control.
-      Sets with enrichment <= 0 have no log2 value and are left out (listed
-      in the caption).
-  fig_s_enrichment_vs_tau: signed enrichment z against tau* z. Dashed lines
-      at the FDR 5% thresholds of the expanded-set family (regulators +
-      targets): the largest p with BH q < 0.05, or the rank-1 BH hurdle
-      0.05 / m when no set passes. Enrichment is two-sided (lines at +/- z);
-      tau* is one-sided (H1: tau* > 0), so its line is at +z only. Dotted:
-      nominal p = 0.05. Anchors have their own BH family (not drawn).
+Dashed lines at the FDR 5% thresholds of the expanded-set family (regulators
++ targets): the largest p with BH q < 0.05, or the rank-1 BH hurdle 0.05 / m
+when no set passes. Enrichment is two-sided (lines at +/- z); tau* is
+one-sided (H1: tau* > 0), so its line is at +z only. Dotted: nominal
+p = 0.05. Anchors have their own BH family (not drawn). Colour = annotation,
+shape = IMD / control.
 """
 
-import argparse
-
 import matplotlib.pyplot as plt
-import numpy as np
 from matplotlib.lines import Line2D
 from scipy.stats import norm, t as tdist
 
-from hcommon import (FDR, FITTED, H_ANNOT_LABEL, H_ANNOTS, add_args, load_long,
-                     resolve)
-from common import (ANNOT_COLORS, GROUP_SHORT, GROUPS, PT, axes_in, plain_log_axis,
-                    print_style, save)
+from hcommon import FDR, FITTED, H_ANNOT_LABEL, H_ANNOTS, load_long
+from common import ANNOT_COLORS, GROUP_SHORT, GROUPS, SUPP, axes_in, print_style, save
 
 MARKER = {"IMD": "o", "non-IMD": "^"}
 W, H = 4.45, 3.0
@@ -43,22 +35,6 @@ def points(ax, df, x, y):
             d = df[(df.annot == a) & (df.group == g)]
             ax.scatter(d[x], d[y], s=11, marker=MARKER[g], color=ANNOT_COLORS[a],
                        alpha=0.85, lw=0, zorder=3)
-
-
-def coverage_figure(fit):
-    df = fit[fit.enrichment > 0].assign(pct=lambda d: 100 * d.prop_snps)
-    fig = plt.figure(figsize=(W, H))
-    ax = axes_in(fig, 0.5, 0.42, 2.45, 2.45)
-    ax.axhline(0, color="#8a8985", lw=0.5, ls="--", zorder=1)
-    points(ax, df, "pct", "log2_enrichment")
-    ax.set_xscale("log")
-    ax.set_xlim(df.pct.min() / 1.6, df.pct.max() * 1.6)
-    plain_log_axis(ax, "x")
-    ax.set_xlabel("Reference SNPs in annotation (%)")
-    ax.set_ylabel("log$_2$ enrichment")
-    fig.legend(handles=legend_handles(), loc="upper left", bbox_to_anchor=(3.05 / W, 2.87 / H),
-               borderaxespad=0, handletextpad=0.3)
-    return fig, fit[fit.enrichment <= 0]
 
 
 def fdr_p(fam, p_col, q_col):
@@ -92,17 +68,10 @@ def tau_figure(fit):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    add_args(ap)
-    args = resolve(ap.parse_args())
-    fit = load_long(args.long).query("status == @FITTED")
+    fit = load_long().query("status == @FITTED")
     with print_style():
-        fig, dropped = coverage_figure(fit)
-        save(fig, "fig_s_enrichment_vs_coverage", args.out_dir, exact=True)
         fig, ze, zt = tau_figure(fit)
-        save(fig, "fig_s_enrichment_vs_tau", args.out_dir, exact=True)
-    print("Not on coverage plot (enrichment <= 0):",
-          dropped[["disease", "condition", "annot", "enrichment"]].to_dict("records"))
+        save(fig, SUPP / "heritability" / "enrichment_vs_tau", exact=True)
     print(f"FDR thresholds: |enrichment z| >= {ze:.2f}, |tau* z| >= {zt:.2f}")
 
 

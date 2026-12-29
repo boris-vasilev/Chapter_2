@@ -14,7 +14,7 @@ draw k with trait j draw k+1 (independent streams) as a control.
 
 Inputs:
   results/pseudo_anchor_sets/<deg0>/<study>/perm<k>/gene_sets/<study>_<cond>_regulators_H4.txt
-  figures/hub_exclusion/data/ov_1a_pairs.csv  (observed Jaccard and pair class,
+  figures/ch2/data/hub_exclusion/ov_1a_pairs.csv  (observed Jaccard and pair class,
       all knockdowns kept; same pair set as panel G: 61 IMD-IMD pairs)
 Output: out/checks/pseudo_jaccard_summary.csv (+ printed table).
 """
