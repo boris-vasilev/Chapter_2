@@ -1,10 +1,9 @@
-"""Shared conventions and data loading for the matched-null figures (Chapter 2).
+"""Shared conventions and data loading for the matched-null figure (Chapter 2).
 
-Paths and the print width come from vis/common.py (design setting CH2_VARIANT):
-per-perm results are read from PERM_DIR and figures written to
-FIG_DIR/permutation/. The rest is specific to these figures: fonts 7-9 pt,
-disease display names, plain-number log axes, one colour per gene set
-(anchors / regulators / targets; Okabe-Ito).
+Paths and the print width come from vis/common.py: per-perm results are read
+from PERM_DIR. The rest is specific to these figures: fonts 7-9 pt, disease
+display names, plain-number log axes, one colour per gene set (anchors /
+regulators / targets; Okabe-Ito). matching_ablation/ also imports from here.
 """
 
 from __future__ import annotations
@@ -21,17 +20,9 @@ import numpy as np  # noqa: E402
 import polars as pl  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: E402
 
-from common import DATA, FIG_DIR, PERM_DIR, PRINT_W  # noqa: E402
+from common import MAIN, PERM_DIR, PRINT_W  # noqa: E402
 
 HERIT = PERM_DIR
-OUT = FIG_DIR / "permutation"
-# Inputs outside results/ (left in place; fig_s_matching_check.py only).
-MATCH = DATA / "permutations/matching_check"
-SOURCE = DATA / "permutations/figures/source_data"
-MATCHING_INPUTS = [SOURCE / "matching_check_knn_anchor_values.csv",
-                   SOURCE / "matching_check_knn_draws.csv",
-                   SOURCE / "knn_neighbours.csv",
-                   MATCH / "matching_check_draws.csv"]
 
 FIG_WIDTH = PRINT_W  # inches, final print size
 
@@ -132,15 +123,13 @@ def read_set(path: Path) -> set:
         if path.exists() else set()
 
 
-def recovery(cond: str = "Rest", perm_root: Path | None = None) -> pl.DataFrame:
+def recovery(cond: str = "Rest") -> pl.DataFrame:
     """Fraction of the real regulator / target set recovered by each matched
     permutation: |perm set & real set| / |real set|, from the gene sets in
-    PERM_DIR/<study>/perm*/gene_sets (real = permreal). Same columns as the
-    old source_data/matching_check_knn_draws.csv (method "knn"). perm_root
-    overrides PERM_DIR (fig_s_deg_filter reads both designs)."""
+    PERM_DIR/<study>/perm*/gene_sets (real = permreal)."""
     rows = []
     for study in dict.fromkeys(s for s, c in RUNS if c == cond):
-        root = Path(perm_root or HERIT) / study
+        root = HERIT / study
         def sets(perm):
             g = root / perm / "gene_sets"
             return (read_set(g / f"{study}_{cond}_regulators_H4.txt"),
@@ -180,7 +169,7 @@ def run_stats() -> pl.DataFrame:
 
 
 def save(fig, stem: str):
-    OUT.mkdir(parents=True, exist_ok=True)
-    for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"{stem}.{ext}", bbox_inches="tight")
-    print(f"Wrote {OUT / stem}.{{pdf,png}}")
+    path = MAIN / "permutation" / f"{stem}.pdf"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, bbox_inches="tight")
+    print(f"Wrote {path}")

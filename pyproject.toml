@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
     "anndata>=0.12.19",
+    "colorspacious>=1.1.2",
     "igraph>=1.0.0",
     "leidenalg>=0.12.0",
     "matplotlib>=3.11.2",
@@ -14,6 +15,7 @@ dependencies = [
     "pandas>=2.3.3",
     "polars>=2.1.0",
     "pyarrow>=26.0.0",
+    "python-pptx>=1.0.2",
     "pyyaml>=6.0.3",
     "scanpy>=1.11.5",
     "scipy>=1.17.1",

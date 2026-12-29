@@ -1,4 +1,4 @@
-"""Plot helpers shared by the hub-exclusion figure scripts."""
+"""Plot helpers shared by the hub-exclusion figures (overlap and heritability)."""
 
 import importlib.util
 from pathlib import Path
@@ -7,11 +7,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 
-import hxcommon  # noqa: F401  (sets sys.path, CH2_VARIANT)
-from common import (COND_COLORS, COND_SHORT, CONDS, GROUP_COLORS, GROUPS, PT,
-                    axes_in, color_ticklabels)
-from hxcommon import PCT, VCOLOR, VKEYS, VLABEL, studies
+from ov_common import PCT, VCOLOR, VKEYS, VLABEL  # also sets sys.path
+from common import GROUP_COLORS, GROUPS, color_ticklabels, shade_groups
 
 _p = Path(__file__).resolve().parents[1] / "04_jaccard_heatmaps.py"
 _s = importlib.util.spec_from_file_location("jacc", _p)
@@ -30,35 +29,12 @@ def threshold_axis(ax, label=True):
         ax.set_xlabel("% of regulators excluded")
 
 
-def cond_handles():
-    return [Line2D([], [], color=COND_COLORS[c], marker="o", ms=3, label=COND_SHORT[c])
-            for c in CONDS]
-
-
 def variant_handles(marker="o"):
     return [Line2D([], [], ls="", marker=marker, color=VCOLOR[v], ms=4,
                    label=VLABEL[v]) for v in VKEYS]
 
 
-# ---- overlap heatmaps (fig_h1 A and its supplement) ----------------------
-
-def deg0_order(pairs, annot):
-    """Trait order of 04_jaccard_heatmaps.py (--order shared) on deg0:
-    average-linkage clustering of the mean observed Jaccard over conditions."""
-    st = studies()
-    ms = [matrix(pairs, "deg0", c, annot, "observed", st) for c in CONDS]
-    return [st[i] for i in jacc.cluster_order(np.nan_to_num(np.mean(ms, axis=0)))]
-
-
-def matrix(pairs, variant, cond, annot, col, order):
-    idx = {s: i for i, s in enumerate(order)}
-    m = np.full((len(order), len(order)), np.nan)
-    sub = pairs[(pairs.variant == variant) & (pairs.condition == cond) & (pairs.annot == annot)]
-    for a, b, v in zip(sub.study_a, sub.study_b, sub[col]):
-        m[idx[a], idx[b]] = m[idx[b], idx[a]] = v
-    np.fill_diagonal(m, 1.0)
-    return m
-
+# ---- overlap heatmap (overlap.pdf A) ---------------------------------------
 
 def _heatmap(ax, m, order, diseases, vmin, vmax, cmap, ylabels, outline):
     n = len(order)
@@ -89,52 +65,13 @@ def _heatmap(ax, m, order, diseases, vmin, vmax, cmap, ylabels, outline):
               extent=(-0.85, -0.6, n - 0.5, -0.5))
     ax.set_xlim(-0.9, n - 0.5)
     ax.set_ylim(n - 0.5, -0.9)
-    from matplotlib.patches import Rectangle
     for i, j in outline:
         ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, ec="#0b0b0b",
                                lw=0.5, zorder=5))
     return im
 
 
-def heatmap_block(fig, x0, y0, side, gap, pairs, sizes, cond, annot, diseases):
-    """Two rows x four variants: observed (top) and excess Jaccard (bottom),
-    deg0 trait order, one shared colour scale per row. Empty sets are grey;
-    target sets that lost >= 1 seeding anchor get an open circle on the
-    diagonal. Returns the bottom of the block (inches)."""
-    order = deg0_order(pairs, annot)
-    pos = {s: i for i, s in enumerate(order)}
-    sub = pairs[(pairs.condition == cond) & (pairs.annot == annot)]
-    sz = sizes[(sizes.condition == cond) & (sizes.annot == annot)]
-    obs_max = sub.observed.max()
-    span = np.nanmax(np.abs(sub.excess))
-    outline = jacc.same_gwas_pairs(order, diseases)
-    rows = [("observed", 0, obs_max, "Blues", "Observed Jaccard"),
-            ("excess", -span, span, "RdBu_r", "Observed − expected")]
-    for r, (col, vmin, vmax, cmap, label) in enumerate(rows):
-        y = y0 - r * (side + 0.42)
-        for k, v in enumerate(VKEYS):
-            ax = axes_in(fig, x0 + k * (side + gap), y, side, side)
-            m = matrix(pairs, v, cond, annot, col, order)
-            empty = sz[(sz.variant == v) & (sz.n_genes == 0)].study
-            for s in empty:                     # empty / lost set -> grey
-                m[pos[s], :] = m[:, pos[s]] = np.nan
-                m[pos[s], pos[s]] = 1.0
-            im = _heatmap(ax, m, order, diseases, vmin, vmax, cmap, k == 0, outline)
-            lost = sz[(sz.variant == v) & sz.lost_anchor].study
-            ax.scatter([pos[s] for s in lost], [pos[s] for s in lost], s=7,
-                       facecolor="none", edgecolor="#0b0b0b", lw=0.5, zorder=6)
-            if r == 0:
-                ax.set_title(f"{VLABEL[v]} excluded", fontsize=PT["tick"], pad=5)
-        cax = axes_in(fig, x0 + 4 * (side + gap) + 0.0, y + 0.15 * side, 0.06, 0.7 * side)
-        cb = fig.colorbar(im, cax=cax)
-        cb.outline.set_linewidth(0.5)
-        cb.ax.tick_params(labelsize=PT["tick"] - 1, length=2, width=0.5, pad=1)
-        cb.set_label(label, fontsize=PT["tick"] - 1, labelpad=1)
-        cb.ax.yaxis.set_major_locator(plt.MaxNLocator(4))
-    return y0 - side - 0.42
-
-
-# ---- forest columns (fig_h2 and its supplement) -------------------------
+# ---- forest column (heritability.pdf A) ------------------------------------
 
 DODGE = {v: (i - 1.5) * 0.18 for i, v in enumerate(VKEYS)}
 
@@ -144,8 +81,6 @@ def forest(ax, h, order, value, se, sig, xlabel, diseases, ylabels=True,
     """Trait rows (top to bottom = order), one dodged point per variant with a
     95 % CI. Filled = ``sig``; diamond = target set that lost >= 1 seeding
     anchor. Non-fitted cells: grey square at the left edge of the slot."""
-    from common import shade_groups
-    from hcommon import flagged_name  # noqa: F401
     n = len(order)
     ypos = {s: n - 1 - i for i, s in enumerate(order)}
     shade_groups(ax, order[::-1], diseases, label=False)

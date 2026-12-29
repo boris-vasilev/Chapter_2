@@ -14,24 +14,18 @@ list itself (common.load_edges):
 Horizontal stacked bars, one facet per condition, same disease order and
 IMD / control shading as the other figures. Diseases with no targets in
 any condition are marked with an asterisk; the asterisk is explained in the
-caption (NO_TARGETS_NOTE), not on the figure. Also writes anchor_coverage.csv.
+caption (NO_TARGETS_NOTE), not on the figure.
 
-draw_anchor_coverage() draws the facets onto given Axes, so 07_fig_2_1.py
-can place them as Fig. 2.1B.
+Module only: 07_fig_2_1.py draws the facets with draw_anchor_coverage() and
+writes the classification to data/anchor_coverage.csv.
 """
 
-import argparse
-from pathlib import Path
-
 import matplotlib.patches as mpatches
-import matplotlib.pyplot as plt
 import pandas as pd
 import polars as pl
 
-from common import (ANNOT_COLORS, COND_LABEL, CONDS, add_variant_args,
-                    color_ticklabels, disease_order, load_diseases,
-                    load_edges, load_gene_sets, name, resolve_variant, save,
-                    shade_groups)
+from common import (ANNOT_COLORS, COND_LABEL, CONDS, color_ticklabels,
+                    disease_order, name, shade_groups)
 
 CATS = ["both", "regulators only", "targets only", "neither"]
 CAT_LABEL = {
@@ -108,31 +102,3 @@ def draw_anchor_coverage(axes, sets, edges, diseases, label_groups=True):
         ax.set_xlim(0, xmax)
     handles = [mpatches.Patch(color=CAT_COLORS[c], label=CAT_LABEL[c]) for c in CATS]
     return cls, counts, order, no_targets, handles
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    add_variant_args(ap)
-    args = resolve_variant(ap.parse_args())
-
-    diseases = load_diseases()
-    sets = load_gene_sets(args.gene_sets_dir)
-    edges = load_edges(min_abs_logfc=args.min_abs_logfc)
-
-    fig, axes = plt.subplots(1, len(CONDS), figsize=(13, 0.32 * len(diseases) + 1.8))
-    cls, counts, order, no_targets, handles = draw_anchor_coverage(
-        axes, sets, edges, diseases)
-    cls.to_csv(Path(args.out_dir) / "anchor_coverage.csv", index=False)
-
-    fig.legend(handles=handles, loc="upper center", ncol=2, fontsize=9,
-               bbox_to_anchor=(0.5, 1.07))
-    fig.tight_layout()
-    save(fig, "anchor_coverage", args.out_dir)
-
-    print(counts.groupby(level="condition").sum().loc[CONDS].to_string())
-    print("No targets in any condition:",
-          ", ".join(name(diseases, s) for s in order[::-1] if s in no_targets))
-
-
-if __name__ == "__main__":
-    main()

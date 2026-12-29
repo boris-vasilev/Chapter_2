@@ -25,10 +25,13 @@ Prop._h2 are flagged (neg_prop_h2) and never called significant
 (*_sig columns).
 
 Also writes ldsc_runs.csv (one row per study x condition: LD reference,
-h2g, implied M, status) and the Step 0 file inventory.
+h2g, implied M, status).
+
+Writes data/heritability_long.csv and data/ldsc_runs.csv for DEG0. tidy()
+is also used for the hub-exclusion designs (hub_exclusion/04_collect_heritability.py) and
+the hub-annotation models (hub_exclusion/fig_hub_annotation.py).
 """
 
-import argparse
 import re
 from pathlib import Path
 
@@ -37,9 +40,9 @@ import pandas as pd
 from scipy.stats import norm, t as tdist
 from statsmodels.stats.multitest import multipletests
 
-from hcommon import (EMPTY, FAILED, FDR, FITTED, H_ANNOTS, LONG_CSV, NOT_RUN,
-                     add_args, dropped_status, load_diseases, resolve)
-from common import CONDS, load_gene_sets
+from hcommon import (EMPTY, FAILED, FDR, FITTED, H_ANNOTS, LONG, NOT_RUN,
+                     dropped_status, load_diseases)
+from common import CONDS, LDSC_DIR, load_gene_sets, write_csv
 
 # Runs where only one custom annotation survived combine_annots.py
 # (--min-snps 1000). ldsc then names the LD-score column plain "L2", so the
@@ -191,14 +194,19 @@ def add_fdr(df):
     return df
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    add_args(ap)
-    args = resolve(ap.parse_args())
+COLUMNS = ["study", "disease", "group", "gwas_ancestry", "ld_reference", "ld_mismatch",
+           "condition", "annot", "status", "n_genes", "category", "prop_snps",
+           "prop_h2", "prop_h2_se", "neg_prop_h2", "fdr_family", "enrichment",
+           "enrichment_se", "enrichment_p", "enrichment_z", "enrichment_fdr",
+           "enrichment_sig", "tau", "tau_se", "tau_z", "annot_sd", "tau_star",
+           "tau_star_se", "tau_star_z", "tau_star_p", "tau_star_fdr", "tau_star_sig",
+           "tau_star_p_two_sided", "tau_star_fdr_two_sided", "tau_star_sig_two_sided"]
 
-    diseases = load_diseases()
-    sets = load_gene_sets(args.gene_sets_dir)
-    long, runs = collect(args.ldsc_dir, sets, diseases)
+
+def tidy(design_dir, diseases):
+    """(long, runs) for one results/ldsc/<design> folder, with FDR and labels."""
+    sets = load_gene_sets(design_dir / "gene_sets")
+    long, runs = collect(design_dir / "ldsc_results", sets, diseases)
     long = add_fdr(long)
 
     anc = diseases["ancestry"]
@@ -210,18 +218,15 @@ def main():
     long.insert(2, "group", long["study"].map(diseases["group"].astype(str)))
     long.insert(3, "gwas_ancestry", long["study"].map(anc))
     long.insert(4, "ld_mismatch", long["study"].map(mismatch))
+    return long[COLUMNS], runs
 
-    cols = ["study", "disease", "group", "gwas_ancestry", "ld_reference", "ld_mismatch",
-            "condition", "annot", "status", "n_genes", "category", "prop_snps",
-            "prop_h2", "prop_h2_se", "neg_prop_h2", "fdr_family", "enrichment", "enrichment_se", "enrichment_p",
-            "enrichment_z", "enrichment_fdr", "enrichment_sig", "tau", "tau_se", "tau_z",
-            "annot_sd", "tau_star", "tau_star_se", "tau_star_z", "tau_star_p",
-            "tau_star_fdr", "tau_star_sig", "tau_star_p_two_sided",
-            "tau_star_fdr_two_sided", "tau_star_sig_two_sided"]
-    long[cols].to_csv(args.out_dir / LONG_CSV, index=False)
-    runs.to_csv(args.out_dir / "ldsc_runs.csv", index=False)
-    print(f"Wrote {args.out_dir / LONG_CSV} ({len(long)} rows, "
-          f"{(long.status == FITTED).sum()} fitted) and ldsc_runs.csv")
+
+def main():
+    long, runs = tidy(LDSC_DIR, load_diseases())
+    write_csv(long, LONG.name)
+    write_csv(runs, "ldsc_runs.csv")
+    print(f"Wrote {LONG} ({len(long)} rows, {(long.status == FITTED).sum()} fitted) "
+          "and ldsc_runs.csv")
 
 
 if __name__ == "__main__":
